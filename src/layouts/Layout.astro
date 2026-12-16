@@ -20,7 +20,7 @@ const canonical = new URL(Astro.url.pathname, "https://bensoyka.com");
         <meta charset="UTF-8" />
         <meta
             name="viewport"
-            content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+            content="width=device-width, initial-scale=1.0"
         />
         <meta name="generator" content={Astro.generator} />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
@@ -29,6 +29,7 @@ const canonical = new URL(Astro.url.pathname, "https://bensoyka.com");
         {description && <meta name="description" content={description} />}
 
         <link rel="canonical" href={canonical.href} />
+        <link rel="sitemap" href="/sitemap.xml" />
 
         <!-- Open Graph -->
         <meta property="og:site_name" content={siteTitle} />
@@ -57,7 +58,7 @@ const canonical = new URL(Astro.url.pathname, "https://bensoyka.com");
         margin-top: 0.5em;
     }
 
-    a {
+    a:not(.btn-primary) {
         position: relative;
         color: #507dbc !important;
 

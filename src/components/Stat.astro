@@ -1,0 +1,12 @@
+---
+// A number that is refreshed in the browser from the Statistician API.
+// `fallback` is what shows before the fetch finishes, or if it fails.
+interface Props {
+    path: string;
+    fallback: string;
+}
+
+const { path, fallback } = Astro.props;
+---
+
+<span data-stat={path}>{fallback}</span>

@@ -15,6 +15,12 @@ export default defineConfig({
 
   adapter: cloudflare(),
 
+  // The default dev endpoint crashes in workerd ("require is not defined"),
+  // which breaks local images such as the logos on /pay.
+  image: {
+    endpoint: { entrypoint: "astro/assets/endpoint/generic" },
+  },
+
   redirects: {
     "/conduct": "https://github.com/bsoyka/policy/blob/main/code-of-conduct.md",
     "/privacy": "https://github.com/bsoyka/policy/blob/main/privacy-policy.md",

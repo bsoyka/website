@@ -28,33 +28,16 @@ import CardAnimation from "../components/CardAnimation.svelte";
         </BentoCard>
 
         <BentoCard
-            title="Important dates in 2026"
-            colSpan="md:col-span-2 lg:col-span-1"
-        >
-            <ul>
-                <li>
-                    <strong>September 18</strong>: General ballots start to be
-                    mailed
-                </li>
-                <li>
-                    <strong>October 20</strong>: Recommended last day to apply
-                    for a general absentee ballot
-                </li>
-                <li>
-                    <strong>November 3</strong>: Last day to return a general
-                    election ballot
-                </li>
-            </ul>
-        </BentoCard>
-
-        <BentoCard
             title="Absentee process"
-            colSpan="md:col-span-2 lg:col-span-2"
+            colSpan="md:col-span-2 lg:col-span-3"
         >
             <p>
-                If you're not able to vote in-person on election days (August 11
-                and November 3 this year), it's really easy to vote with an
-                absentee ballot (by mail).
+                If you're not able to vote in person on election day, it's
+                really easy to vote with an absentee ballot (by mail). Check the{" "}
+                <a href="https://www.sos.mn.gov/elections-voting/">
+                    Secretary of State's website
+                </a>{" "}
+                for upcoming election dates and deadlines.
             </p>
 
             <ol>
@@ -98,7 +81,7 @@ import CardAnimation from "../components/CardAnimation.svelte";
             </ol>
         </BentoCard>
 
-        <LegalCard colSpan="md:col-span-2 lg:col-span-1" />
+        <LegalCard colSpan="md:col-span-2 lg:col-span-3" />
     </div>
 </Layout>
 <CardAnimation client:load />
