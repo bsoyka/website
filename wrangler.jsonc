@@ -6,6 +6,8 @@
     "binding": "ASSETS",
     "directory": "./dist",
     "not_found_handling": "404-page",
+    // Serve /vote, and redirect /vote/ to it
+    "html_handling": "drop-trailing-slash",
   },
   "kv_namespaces": [
     {

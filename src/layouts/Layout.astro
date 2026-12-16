@@ -4,14 +4,18 @@ import PostHog from "../components/PostHog.astro";
 interface Props {
     title?: string;
     description?: string;
+    // Link preview title, if it should differ from the page title
+    ogTitle?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogTitle } = Astro.props;
 
 const siteTitle = "Ben Soyka";
 const pageTitle = title ? `${title} — ${siteTitle}` : siteTitle;
 
-const canonical = new URL(Astro.url.pathname, "https://bensoyka.com");
+// Pages are served without a trailing slash (see html_handling in wrangler.jsonc)
+const path = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const canonical = new URL(path, "https://bensoyka.com");
 ---
 
 <!doctype html>
@@ -33,7 +37,7 @@ const canonical = new URL(Astro.url.pathname, "https://bensoyka.com");
 
         <!-- Open Graph -->
         <meta property="og:site_name" content={siteTitle} />
-        <meta property="og:title" content={pageTitle} />
+        <meta property="og:title" content={ogTitle ?? pageTitle} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical.href} />
         {

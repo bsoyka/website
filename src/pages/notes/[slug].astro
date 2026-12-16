@@ -1,0 +1,128 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import BentoCard from "../../components/BentoCard.astro";
+import LegalCard from "../../components/cards/LegalCard.astro";
+
+export async function getStaticPaths() {
+    const notes = await getCollection("notes");
+    return notes.map((note) => ({
+        params: { slug: note.id },
+        props: { note },
+    }));
+}
+
+const { note } = Astro.props;
+const { title, summary, updated } = note.data;
+const { Content } = await render(note);
+
+// Frontmatter dates are midnight UTC, so format them in UTC too
+const updatedText = updated.toLocaleDateString("en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+});
+---
+
+<Layout title={title} ogTitle={title} description={summary}>
+    {/* No card animation here, so the text shows before any JavaScript loads */}
+    <div class="max-w-2xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4">
+        <main>
+            <BentoCard>
+                <article>
+                    <h1 class="text-3xl font-bold">{title}</h1>
+                    <p class="text-xl">{summary}</p>
+                    <div class="note-body">
+                        <Content />
+                    </div>
+                    <p class="updated text-sm text-gray-600">
+                        Last updated <time
+                            datetime={updated.toISOString().slice(0, 10)}
+                            >{updatedText}</time
+                        >
+                    </p>
+                </article>
+            </BentoCard>
+        </main>
+
+        <footer>
+            <LegalCard inline />
+        </footer>
+    </div>
+</Layout>
+
+<style lang="scss">
+    h1 {
+        width: 100%;
+        border-bottom: #51b0bd solid 0.15em;
+        padding-bottom: 0.2em;
+        margin-bottom: 0.4em;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    .updated {
+        margin-top: 1.5em;
+    }
+
+    // The note is rendered from Markdown, so its elements need :global()
+    .note-body {
+        margin-top: 1.25em;
+        line-height: 1.7;
+        overflow-wrap: break-word;
+
+        :global(p + p) {
+            margin-top: 1em;
+        }
+
+        :global(blockquote) {
+            margin: 1.25em 0;
+            padding-left: 1em;
+            border-left: #51b0bd solid 0.25em;
+        }
+
+        // Keep footnote markers from pushing lines apart, with room to tap
+        :global(sup) {
+            line-height: 0;
+        }
+
+        :global([data-footnote-ref]) {
+            padding: 0.75em;
+            margin: 0 -0.65em;
+            // Leave the surrounding line visible when jumping back
+            scroll-margin-top: 5em;
+        }
+
+        :global(.footnotes) {
+            margin-top: 1.5em;
+            padding-top: 1em;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.875rem;
+        }
+
+        // Screen readers still get the "Footnotes" heading
+        :global(.footnotes h2) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        :global(.footnotes ol) {
+            list-style: decimal;
+            padding-left: 1.5em;
+        }
+
+        :global([data-footnote-backref]) {
+            padding: 0.5em;
+            // Show the arrow as text instead of an emoji on iOS
+            font-variant-emoji: text;
+        }
+
+        // Mark the footnote that was jumped to
+        :global(li:target) {
+            background-color: #e3f1f3;
+        }
+    }
+</style>
