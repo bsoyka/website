@@ -15,7 +15,8 @@ Some inspiration came from the personal website of [Gianmarco Cavallo](https://g
 
 Contributions are appreciated within reason. I want to showcase this project as my own, so I generally won't accept any significant outside contributions.
 
-This repository is free to use under the terms of the MIT License, defined in the [`LICENSE`](LICENSE) file.
+Except for the notes, this repository is free to use under the terms of the MIT License, defined in the [`LICENSE`](LICENSE) file.
+The notes in [`src/content/notes`](src/content/notes) are not covered by the MIT License. They are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), defined in [their own `LICENSE`](src/content/notes/LICENSE) file. Material quoted from others is not covered by that license.
 For security, privacy, and contributor conduct policies, see my [Policy Center](https://gh.bsoyka.me/policy).
 
 ## security.txt
