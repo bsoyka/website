@@ -1,30 +1,57 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Intro from "../components/cards/IntroCard.astro";
-import Programming from "../components/cards/ProgrammingCard.astro";
+import Now from "../components/cards/NowCard.astro";
 import Photography from "../components/cards/PhotographyCard.astro";
-import Volunteering from "../components/cards/VolunteeringCard.astro";
-import Academics from "../components/cards/AcademicsCard.astro";
 import Writing from "../components/cards/WritingCard.astro";
+import Volunteering from "../components/cards/VolunteeringCard.astro";
+import Help from "../components/cards/HelpCard.astro";
 import Facts from "../components/cards/FactsCard.astro";
 import Legal from "../components/cards/LegalCard.astro";
 import CardAnimation from "../components/CardAnimation.svelte";
 ---
 
-<Layout>
+<Layout
+    description="Ben Soyka is a computer science student at the University of Minnesota, a software engineer intern, a photographer, and a student leader."
+>
     <div
         class="max-w-7xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-4"
         id="cards"
         data-animate-cards
     >
         <Intro />
-        <Programming />
-        <Volunteering />
+        <Now />
         <Photography />
-        <Academics />
+        <Volunteering />
         <Writing />
+        <Help />
         <Facts />
-        <Legal />
+        <Legal colSpan="md:col-span-3 lg:col-span-4" inline />
     </div>
 </Layout>
 <CardAnimation client:load />
+
+<script>
+    // Refresh the numbers marked with data-stat from the Statistician API.
+    // The server-rendered fallback stays in place if this fails.
+    const targets = document.querySelectorAll<HTMLElement>("[data-stat]");
+
+    if (targets.length > 0) {
+        fetch("https://statistician.bensoyka.com/public/stats")
+            .then((response) => (response.ok ? response.json() : null))
+            .then((stats) => {
+                if (!stats) return;
+
+                targets.forEach((target) => {
+                    const value = target
+                        .dataset.stat!.split(".")
+                        .reduce((node, key) => node?.[key], stats);
+
+                    if (typeof value === "number") {
+                        target.textContent = value.toLocaleString("en-US");
+                    }
+                });
+            })
+            .catch(() => {});
+    }
+</script>

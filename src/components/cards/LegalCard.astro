@@ -4,16 +4,25 @@ import BentoCard from "../BentoCard.astro";
 interface Props {
     colSpan?: string;
     classes?: string;
+    inline?: boolean;
 }
 
-const { colSpan, classes = "text-sm" } = Astro.props;
+const { colSpan, classes = "text-sm", inline = false } = Astro.props;
 ---
 
 <BentoCard classes={classes} colSpan={colSpan}>
-    <ul>
+    <ul class:list={[inline && "legal-inline flex flex-col md:flex-row md:flex-wrap gap-x-6"]}>
         <li>&copy; 2026 Ben Soyka. Some rights reserved.</li>
         <li><a href="https://bensoyka.com/privacy">Privacy policy</a></li>
         <li><a href="https://gh.bsoyka.me/website">Website source</a></li>
         <li><a href="mailto:ben@bensoyka.com">Email me</a></li>
     </ul>
 </BentoCard>
+
+<style>
+    @media (min-width: 768px) {
+        .legal-inline li + li {
+            margin-top: 0;
+        }
+    }
+</style>

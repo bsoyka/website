@@ -1,16 +1,22 @@
 ---
 import BentoCard from "../BentoCard.astro";
+import Stat from "../Stat.astro";
 ---
 
 <BentoCard title="Photography">
     <p>
-        I run a small photography business—you can see more at <a
+        I run Ben Soyka Photography, shooting portraits and events, with over
+        100 client galleries delivered. See my work and book a session at <a
             href="https://soyka.photos">soyka.photos</a
         >.
     </p>
     <p>
-        Download free photos I've taken on <a
-            href="https://unsplash.com/@bsoyka">Unsplash</a
-        >!
+        My free photos on <a href="https://unsplash.com/@bsoyka">Unsplash</a> have
+        been downloaded <strong
+            ><Stat
+                path="photography.unsplash.downloads_total"
+                fallback="33,172"
+            /></strong
+        > times.
     </p>
 </BentoCard>
