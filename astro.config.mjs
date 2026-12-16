@@ -15,11 +15,9 @@ export default defineConfig({
 
   adapter: cloudflare(),
 
-  // The default dev endpoint crashes in workerd ("require is not defined"),
-  // which breaks local images such as the logos on /pay.
-  image: {
-    endpoint: { entrypoint: "astro/assets/endpoint/generic" },
-  },
+  // Keep HTML whitespace rules; the Astro 7 default ("jsx") drops line breaks
+  // between inline elements, which can join words together.
+  compressHTML: true,
 
   redirects: {
     "/conduct": "https://github.com/bsoyka/policy/blob/main/code-of-conduct.md",
