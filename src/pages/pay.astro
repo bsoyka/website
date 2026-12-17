@@ -1,50 +1,66 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import BentoCard from "../components/BentoCard.astro";
+import IconLink from "../components/IconLink.astro";
 import LegalCard from "../components/cards/LegalCard.astro";
-import PaymentMethodCard from "../components/PaymentMethodCard.astro";
-import photographyIcon from "../assets/photography-icon.svg";
+import PhotographyLogo from "../components/PhotographyLogo.astro";
 import rotaractLogo from "../assets/rotaract-logo.svg";
-import CardAnimation from "../components/CardAnimation.svelte";
 ---
 
 <Layout title="Pay" description="Payment methods accepted by Ben Soyka.">
     <div
-        class="max-w-xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+        class="max-w-2xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4"
         id="cards"
         data-animate-cards
     >
-        <BentoCard classes="text-lg" colSpan="md:col-span-2">
-            <strong>Hello! I try to be flexible with payment methods.</strong>
-            First, please select what you're trying to pay for.
+        <SiteHeader />
+
+        <BentoCard>
+            <h1 class="heading text-4xl md:text-5xl">Pay me</h1>
+            <p class="text-lg">
+                I try to be flexible with payment methods. First, what are you
+                paying&nbsp;for?
+            </p>
+            <ul class="-mx-3 mt-4">
+                <li class="m-0!">
+                    <IconLink
+                        label="Photography"
+                        detail="Sessions and events with Ben Soyka Photography"
+                        link="/pay/photo"
+                    >
+                        <PhotographyLogo slot="icon" logo="icon" alt="" class="size-11" />
+                    </IconLink>
+                </li>
+                <li class="m-0!">
+                    <IconLink
+                        label="Twin Cities Rotaract Club"
+                        detail="Membership dues"
+                        link="/pay/tcrc"
+                    >
+                        <Image slot="icon" src={rotaractLogo} alt="" class="size-7" />
+                    </IconLink>
+                </li>
+                <li class="m-0!">
+                    <IconLink
+                        icon="code"
+                        label="Open source donations"
+                        detail="Via GitHub Sponsors"
+                        link="https://github.com/sponsors/bsoyka"
+                    />
+                </li>
+                <li class="m-0!">
+                    <IconLink
+                        icon="cash"
+                        label="Something else"
+                        detail="All other personal payments"
+                        link="/pay/personal"
+                    />
+                </li>
+            </ul>
         </BentoCard>
 
-        <PaymentMethodCard
-            link="/pay/photo"
-            image={photographyIcon}
-            title="Ben Soyka Photography"
-        />
-
-        <PaymentMethodCard
-            link="/pay/tcrc"
-            image={rotaractLogo}
-            title="TCRotaract Club"
-        >
-            <p class="text-sm text-gray-600">Dues and donations</p>
-        </PaymentMethodCard>
-
-        <PaymentMethodCard
-            link="https://github.com/sponsors/bsoyka"
-            title="Open source donations"
-        >
-            <p class="text-sm text-gray-600">Via GitHub Sponsors</p>
-        </PaymentMethodCard>
-
-        <PaymentMethodCard link="/pay/personal" title="Something else">
-            <p class="text-sm text-gray-600">All other personal payments</p>
-        </PaymentMethodCard>
-
-        <LegalCard colSpan="md:col-span-2" />
+        <LegalCard short />
     </div>
 </Layout>
-<CardAnimation client:load />

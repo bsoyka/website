@@ -1,0 +1,233 @@
+---
+// The "o" in my last name, which morphs into my photography logo on hover. In
+// that logo, the "O" in "Soyka" is a lens with an aperture inside.
+---
+
+<span class="o" data-aperture
+    >o<svg viewBox="0 0 1000 1000" aria-hidden="true">
+        <clipPath id="aperture-edge"><path data-edge></path></clipPath>
+        <g clip-path="url(#aperture-edge)">
+            <g data-blades>
+                <path class="yellow" d="M403.4,-314.1c-1.9,-5.7 -3.8,-11.3 -5.7,-16.8c-32.2,-94.9 -55.5,-163.4 -216,-242.8l19.5,-39.4c80.7,39.9 135.4,80.9 172.1,128.9c33.8,44.2 49.4,90.3 66,139.1c1.9,5.5 3.7,11 5.7,16.6z"></path>
+                <path class="orange" d="M378.8,-220.7l-33.1,-28.8l3.1,-3.6c71.1,-81.7 122.5,-140.7 110.4,-327.3l43.8,-2.8c13.2,204.6 -49.1,276.1 -121.1,358.9l-3.1,3.6z"></path>
+                <path class="red" d="M357.9,-215.6c-28.1,0 -58.9,-3.2 -103.6,-8.2l4.9,-43.6c121.7,13.6 129,14.4 288.7,-33.7l12.7,42c-107.1,32.2 -150.2,43.5 -202.7,43.5z"></path>
+                <path class="magenta" d="M426,-56c-170.9,-95 -195.1,-166 -228.5,-264.1c-1.7,-4.9 -3.4,-10 -5.2,-15.1l41.5,-14.3c1.8,5.2 3.5,10.2 5.2,15.2c32.5,95.5 52.1,153.1 208.3,239.9l-21.3,38.4z"></path>
+                <path class="purple" d="M135.1,-64c-6.2,-95.3 2.8,-169.7 28.3,-233.9c23.9,-60.4 60.1,-104.8 95.1,-145l33.1,28.8c-73.6,84.6 -124.8,159.1 -112.7,347.2l-43.8,2.8z"></path>
+                <path class="blue" d="M60.2,-346.1l-16.7,-40.6c141.7,-58.3 208,-72.6 303.1,-59.2c10.8,15.8 19.3,32.1 26.7,49c-100,-19.2 -154.4,-14.4 -313,50.8z"></path>
+            </g>
+        </g>
+        <path class="ring" data-ring fill-rule="evenodd"></path>
+    </svg></span
+>
+
+<script>
+    // Both shapes as distances from their centers to their edges, in steps of 5
+    // degrees. Units are thousandths of the font size, and 0 is the baseline.
+    const letter = {
+        center: [305, -262.5],
+        outer: [
+            268, 268, 270, 271, 274, 276, 278, 280, 281, 282, 283, 283,
+            282, 281, 280, 278, 277, 277, 276, 277, 278, 279, 280, 281,
+            282, 283, 283, 282, 281, 280, 278, 276, 273, 271, 270, 268,
+            268, 269, 270, 272, 274, 276, 279, 280, 282, 283, 283, 283,
+            282, 281, 280, 279, 278, 277, 276, 277, 277, 279, 280, 281,
+            282, 283, 283, 282, 281, 280, 278, 276, 274, 271, 270, 268,
+        ],
+        inner: [
+            123, 123, 125, 127, 129, 132, 136, 140, 145, 150, 155, 159,
+            163, 167, 169, 170, 170, 170, 169, 169, 168, 167, 165, 162,
+            159, 155, 151, 147, 142, 138, 135, 131, 129, 127, 125, 124,
+            124, 124, 125, 127, 129, 132, 136, 140, 144, 148, 153, 157,
+            160, 162, 164, 165, 165, 165, 164, 164, 163, 162, 161, 158,
+            155, 151, 147, 143, 139, 136, 132, 129, 127, 125, 124, 123,
+        ],
+    };
+    const ring = {
+        center: [304.5, -325],
+        outer: [
+            276, 276, 276, 275, 274, 274, 277, 282, 287, 292, 296, 300,
+            305, 310, 311, 314, 317, 321, 324, 326, 329, 331, 332, 333,
+            333, 331, 327, 321, 313, 304, 296, 289, 284, 280, 277, 275,
+            275, 277, 279, 279, 278, 277, 279, 282, 287, 290, 295, 299,
+            303, 306, 309, 313, 319, 323, 325, 326, 328, 330, 333, 337,
+            339, 337, 332, 327, 321, 311, 302, 295, 289, 284, 279, 277,
+        ],
+        inner: [
+            219, 219, 219, 221, 223, 227, 230, 234, 238, 242, 245, 249,
+            253, 256, 260, 263, 266, 269, 271, 272, 271, 270, 269, 267,
+            263, 259, 252, 246, 239, 233, 227, 221, 216, 213, 211, 210,
+            210, 211, 213, 217, 221, 225, 229, 232, 236, 240, 244, 249,
+            253, 257, 261, 265, 268, 270, 272, 274, 275, 275, 274, 271,
+            266, 260, 255, 250, 246, 240, 234, 229, 225, 223, 221, 220,
+        ],
+    };
+
+    const openTime = 700;
+    const closeTime = 550;
+
+    const element = document.querySelector<HTMLElement>("[data-aperture]")!;
+    const edge = element.querySelector("[data-edge]")!;
+    const outline = element.querySelector("[data-ring]")!;
+    const blades = element.querySelector("[data-blades]")!;
+    const trigger = element.parentElement!;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    const mix = (from: number, to: number, amount: number) =>
+        from + (to - from) * amount;
+
+    const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+
+    const draw = (amount: number) => {
+        const [x, y] = [0, 1].map((axis) =>
+            mix(letter.center[axis], ring.center[axis], amount),
+        );
+        const trace = (side: "outer" | "inner") =>
+            `M${letter[side]
+                .map((start, index) => {
+                    const radius = mix(start, ring[side][index], amount);
+                    const angle = (index / letter[side].length) * 2 * Math.PI;
+                    return [
+                        (x + radius * Math.cos(angle)).toFixed(1),
+                        (y + radius * Math.sin(angle)).toFixed(1),
+                    ].join();
+                })
+                .join("L")}Z`;
+
+        const outer = trace("outer");
+        edge.setAttribute("d", outer);
+        outline.setAttribute("d", outer + trace("inner"));
+
+        const [centerX, centerY] = ring.center;
+        blades.setAttribute(
+            "transform",
+            `translate(${x} ${y}) rotate(${mix(-120, 0, amount)}) scale(${mix(0.35, 1, amount)}) translate(${-centerX} ${-centerY})`,
+        );
+        blades.setAttribute("opacity", String(Math.min(amount * 2.5, 1)));
+    };
+
+    let progress = 0;
+    let target = 0;
+    let last = 0;
+    let running = false;
+
+    const frame = (now: number) => {
+        const step = (now - last) / (target ? openTime : closeTime);
+        last = now;
+        progress = target
+            ? Math.min(progress + step, 1)
+            : Math.max(progress - step, 0);
+
+        draw(ease(progress));
+        running = progress !== target;
+        element.classList.toggle("open", progress > 0);
+        if (running) requestAnimationFrame(frame);
+    };
+
+    // Changing direction partway through carries on from the same spot
+    const go = (value: number) => {
+        target = value;
+        if (reducedMotion.matches) {
+            progress = value;
+            draw(value);
+            element.classList.toggle("open", value > 0);
+        } else if (!running && progress !== target) {
+            running = true;
+            last = performance.now();
+            requestAnimationFrame(frame);
+        }
+    };
+
+    let timer: number;
+    trigger.addEventListener("pointerenter", (event) => {
+        clearTimeout(timer);
+        go(1);
+        // A tap has no "leave" worth waiting for, so close after a moment
+        if (event.pointerType !== "mouse") {
+            timer = window.setTimeout(() => go(0), 2000);
+        }
+    });
+    trigger.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") go(0);
+    });
+</script>
+
+<style>
+    .o {
+        position: relative;
+        display: inline-block;
+    }
+
+    .o.open {
+        color: transparent;
+    }
+
+    /* One em wide, with 0 on the baseline of the headline */
+    svg {
+        position: absolute;
+        left: 0;
+        top: 0.83em;
+        width: 1em;
+        height: 1em;
+        overflow: visible;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .open svg {
+        visibility: visible;
+    }
+
+    .ring {
+        fill: var(--ink);
+    }
+
+    .purple {
+        fill: #593779;
+    }
+
+    .blue {
+        fill: #0a7596;
+    }
+
+    .yellow {
+        fill: #c09000;
+    }
+
+    .orange {
+        fill: #bb4715;
+    }
+
+    .red {
+        fill: #b2211e;
+    }
+
+    .magenta {
+        fill: #af1160;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .purple {
+            fill: #8d5fb7;
+        }
+
+        .blue {
+            fill: #1cbeef;
+        }
+
+        .yellow {
+            fill: #ffc823;
+        }
+
+        .orange {
+            fill: #ea7543;
+        }
+
+        .red {
+            fill: #e14f4c;
+        }
+
+        .magenta {
+            fill: #eb3791;
+        }
+    }
+</style>

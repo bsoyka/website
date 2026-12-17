@@ -1,0 +1,65 @@
+---
+// A crisis service on the resources page: who it's for, then a button for each way
+// to reach it, so that nobody has to look for a number. Notes go inside.
+import BentoCard from "./BentoCard.astro";
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+    name: string;
+    audience: string;
+    contacts: { icon: IconName; label: string; link: string }[];
+    // For the one most people should try first
+    featured?: boolean;
+}
+
+const { name, audience, contacts, featured = false } = Astro.props;
+---
+
+<BentoCard
+    tone={featured ? "cool" : "plain"}
+    colSpan={featured ? "md:col-span-2" : undefined}
+    classes="flex flex-col"
+>
+    {/* The name comes first for screen readers */}
+    <div class="flex flex-col">
+        <h2
+            class:list={[
+                "heading mb-0!",
+                featured ? "text-3xl md:text-4xl" : "text-2xl",
+            ]}
+        >
+            {name}
+        </h2>
+        <p class="order-first text-sm font-medium text-muted mb-1">
+            {audience}
+        </p>
+    </div>
+    <ul class="contacts flex flex-wrap gap-2 my-4">
+        {
+            contacts.map(({ icon, label, link }, index) => (
+                <li class="grow md:grow-0">
+                    <a
+                        href={link}
+                        class:list={[
+                            index === 0 ? "btn-primary border border-primary" : "btn-primary-outline",
+                            "flex items-center justify-center gap-2 px-4! font-medium",
+                            featured && "text-lg",
+                        ]}
+                    >
+                        <Icon name={icon} class="size-5 shrink-0" />
+                        {label}
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+    <div class="notes text-sm">
+        <slot />
+    </div>
+</BentoCard>
+
+<style>
+    .contacts li {
+        margin: 0;
+    }
+</style>

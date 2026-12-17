@@ -1,13 +1,81 @@
 ---
-import BentoCard from "../components/BentoCard.astro";
 import Layout from "../layouts/Layout.astro";
+import PhotographyLogo from "../components/PhotographyLogo.astro";
 ---
 
 <Layout title="Page not found">
-    <main class="max-w-xl mx-auto p-6">
-        <BentoCard title="Page not found">
-            <p>There's nothing at this address. It may have moved.</p>
-            <p><a href="/">Go to the homepage</a></p>
-        </BentoCard>
+    <main class="min-h-dvh max-w-3xl mx-auto p-3 md:p-6 flex items-center">
+        <div class="w-full bg-card rounded-lg overflow-hidden">
+            <div
+                class="photo bg-warm flex items-center justify-center py-14 sm:py-20"
+                aria-hidden="true"
+            >
+                <div class="digits font-display font-bold">
+                    4<span class="zero"><PhotographyLogo logo="icon" alt="" class="h-full w-full" /></span>4
+                </div>
+            </div>
+            <div class="p-6 sm:p-8 text-lg">
+                <h1 class="font-display font-bold text-4xl leading-tight mb-3">
+                    This page is out of&nbsp;focus
+                </h1>
+                <p>
+                    I must have missed the shot. Whatever was here has moved or
+                    never&nbsp;existed.
+                </p>
+                <p class="mt-6!">
+                    <a class="btn-primary text-base" href="/"
+                        >Go to the homepage</a
+                    >
+                </p>
+            </div>
+        </div>
     </main>
 </Layout>
+
+<style>
+    .digits {
+        display: flex;
+        align-items: center;
+        font-size: clamp(8rem, 34vw, 16rem);
+        line-height: 0.8;
+        filter: blur(0.07em);
+        transition: filter 0.8s ease;
+    }
+
+    /* The aperture from my photography logo. Its file has wide margins, so this
+       pulls the fours in and makes it as tall as they are. */
+    .zero {
+        width: 1.08em;
+        height: 1.08em;
+        margin: 0 -0.19em;
+    }
+
+    .photo:hover .digits {
+        filter: blur(0);
+    }
+
+    /* Hunt for focus once, like an autofocus lens that gives up */
+    @media (prefers-reduced-motion: no-preference) {
+        .digits {
+            animation: hunt 2.4s ease-in-out 0.3s;
+        }
+
+        .photo:hover .digits {
+            animation: none;
+        }
+    }
+
+    @keyframes hunt {
+        30% {
+            filter: blur(0.015em);
+        }
+
+        55% {
+            filter: blur(0.11em);
+        }
+
+        75% {
+            filter: blur(0.04em);
+        }
+    }
+</style>

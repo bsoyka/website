@@ -1,8 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import BentoCard from "../components/BentoCard.astro";
+import CrisisLine from "../components/CrisisLine.astro";
 import LegalCard from "../components/cards/LegalCard.astro";
-import CardAnimation from "../components/CardAnimation.svelte";
+
+// Check these against each service's own website when making changes. They were
+// last checked in December 2026. Phones need the odd "?&" to fill in a text.
 ---
 
 <Layout
@@ -10,20 +14,182 @@ import CardAnimation from "../components/CardAnimation.svelte";
     description="Free mental health crisis resources for anyone in the United States."
 >
     <div
-        class="max-w-4xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+        class="max-w-4xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 md:grid-cols-2"
         id="cards"
         data-animate-cards
     >
-        <BentoCard colSpan="md:col-span-2 lg:col-span-3">
-            <h1 class="text-3xl font-bold">Mental Health Resources</h1>
+        <SiteHeader />
+
+        {/* Only for visitors who seem to be outside the US (see the script) */}
+        <div
+            id="outside-us"
+            class="md:col-span-2 p-6 rounded-lg bg-ember color-white"
+            hidden
+        >
+            <h2 class="heading text-3xl md:text-4xl">
+                Outside the United States?
+            </h2>
+            <p class="text-lg">
+                It looks like you might be, and most of the numbers on this page
+                only work in the U.S. The Wikimedia Foundation keeps a list of
+                resources around the&nbsp;world.
+            </p>
+            <a
+                class="btn-light mt-4 px-4! text-lg"
+                href="https://meta.wikimedia.org/wiki/Mental_health_resources"
+                >Find help in your country</a
+            >
+        </div>
+        {/* Goes by the device's time zone, so there's no location prompt and
+            nothing leaves the browser. Runs right away so the page doesn't jump. */}
+        <script is:inline>
+            (() => {
+                const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+                // Some private browsers hide the time zone by reporting UTC
+                if (!zone.includes("/") || zone.startsWith("Etc/")) return;
+                const us =
+                    /^(US\/|America\/(New_York|Detroit|Kentucky\/.+|Louisville|Indiana\/.+|Indianapolis|Fort_Wayne|Knox_IN|Chicago|Menominee|North_Dakota\/.+|Denver|Shiprock|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Atka|Puerto_Rico|St_Thomas|Virgin)$|Pacific\/(Honolulu|Johnston|Guam|Saipan|Pago_Pago|Samoa|Midway|Wake)$)/;
+                document.querySelector("#outside-us").hidden = us.test(zone);
+            })();
+        </script>
+
+        <BentoCard colSpan="md:col-span-2">
+            <h1 class="heading text-4xl md:text-5xl">Mental Health Resources</h1>
             <p>
-                This list of free resources is maintained for anyone in the
-                United States either needing support during a personal crisis,
-                or who knows someone who may need that support. Give someone a
-                link to this page if you believe it could help them.
+                Free resources for anyone in the United States who needs support
+                during a personal crisis, or who knows someone who&nbsp;does.
+            </p>
+        </BentoCard>
+
+        <CrisisLine
+            featured
+            name="988 Suicide and Crisis Lifeline"
+            audience="For anyone"
+            contacts={[
+                { icon: "phone", label: "Call 988", link: "tel:988" },
+                { icon: "message", label: "Text 988", link: "sms:988" },
+                {
+                    icon: "messages",
+                    label: "Chat online",
+                    link: "https://chat.988lifeline.org/",
+                },
+            ]}
+        >
+            <p>
+                <strong
+                    >If someone is in immediate danger, <a href="tel:911"
+                        >call 911</a
+                    >.</strong
+                >
             </p>
             <p>
-                If you are not in the United States, the Wikimedia Foundation
+                Spanish speakers can call 988 and press 2, or text <a
+                    href="sms:988?&body=AYUDA">AYUDA to 988</a
+                >. Deaf and hard-of-hearing people can call 988 with a
+                videophone to reach someone in ASL, or use their preferred relay
+                service or dial 711, followed by 988.
+            </p>
+        </CrisisLine>
+
+        <CrisisLine
+            name="Crisis Text Line"
+            audience="For anyone who would rather text"
+            contacts={[
+                {
+                    icon: "message",
+                    label: "Text HOME to 741-741",
+                    link: "sms:741741?&body=HOME",
+                },
+                {
+                    icon: "messages",
+                    label: "WhatsApp",
+                    link: "https://wa.me/14437877678?text=CONNECT",
+                },
+            ]}
+        >
+            <p>
+                Spanish speakers can text <a href="sms:741741?&body=HOLA"
+                    >HOLA to 741-741</a
+                >.
+            </p>
+        </CrisisLine>
+
+        <CrisisLine
+            name="Veterans Crisis Line"
+            audience="For veterans and their families and friends"
+            contacts={[
+                {
+                    icon: "phone",
+                    label: "Call 988, then press 1",
+                    link: "tel:988",
+                },
+                {
+                    icon: "message",
+                    label: "Text 838-255",
+                    link: "sms:838255",
+                },
+                {
+                    icon: "messages",
+                    label: "Chat online",
+                    link: "https://www.veteranscrisisline.net/get-help-now/chat/",
+                },
+            ]}
+        >
+            <p>
+                Responders are qualified and work with the Department of
+                Veterans&nbsp;Affairs.
+            </p>
+        </CrisisLine>
+
+        <CrisisLine
+            name="The Trevor Project"
+            audience="For LGBTQ young people"
+            contacts={[
+                {
+                    icon: "phone",
+                    label: "Call 1-866-488-7386",
+                    link: "tel:+18664887386",
+                },
+                {
+                    icon: "message",
+                    label: "Text START to 678-678",
+                    link: "sms:678678?&body=START",
+                },
+                {
+                    icon: "messages",
+                    label: "Chat online",
+                    link: "https://www.thetrevorproject.org/get-help/",
+                },
+            ]}
+        />
+
+        <CrisisLine
+            name="Disaster Distress Helpline"
+            audience="For anyone affected by a disaster"
+            contacts={[
+                {
+                    icon: "phone",
+                    label: "Call 1-800-985-5990",
+                    link: "tel:+18009855990",
+                },
+                {
+                    icon: "message",
+                    label: "Text the same number",
+                    link: "sms:+18009855990",
+                },
+            ]}
+        >
+            <p>
+                Spanish speakers can call or text and press 2. Deaf and
+                hard-of-hearing people can call the same number with a
+                videophone to reach someone in ASL.
+            </p>
+        </CrisisLine>
+
+        <BentoCard colSpan="md:col-span-2">
+            <p>
+                <strong>Know someone this could help?</strong> Send them a link to
+                this page. If they're outside the United States, the Wikimedia Foundation
                 maintains <a
                     href="https://meta.wikimedia.org/wiki/Mental_health_resources"
                     >a great list of international resources</a
@@ -31,92 +197,6 @@ import CardAnimation from "../components/CardAnimation.svelte";
             </p>
         </BentoCard>
 
-        <BentoCard
-            title="988 Suicide and Crisis Lifeline"
-            colSpan="md:col-span-2"
-        >
-            <p>
-                The national suicide and crisis lifeline can be reached by <a
-                    href="tel:988">call</a
-                > or <a href="sms:988">text</a> at 988, or online at <a
-                    href="https://chat.988lifeline.org/">chat.988lifeline.org</a
-                >.
-            </p>
-
-            <p>
-                Spanish speakers can call <a href="tel:+18886289454"
-                    >1-800-628-9454</a
-                >.
-            </p>
-
-            <p>
-                Deaf and hard-of-hearing people can dial 711 to reach a TRS
-                communications assistant, followed by 988.
-            </p>
-        </BentoCard>
-
-        <BentoCard title="Veterans Crisis Line">
-            <p>
-                Veterans in crisis and their families and friends can be
-                connected with qualified Department of Veterans Affairs
-                responders by calling <a href="tel:988">988</a> and pressing 1, texting
-                <a href="sms:838255">838-255</a>, or chatting online at <a
-                    href="https://www.veteranscrisisline.net/get-help-now/chat/"
-                    >veteranscrisisline.net</a
-                >.
-            </p>
-        </BentoCard>
-
-        <BentoCard title="Crisis Text Line">
-            <p>
-                The Crisis Text Line can be reached at <a href="sms:741741"
-                    >741-741</a
-                >, or by WhatsApp at <a
-                    href="https://wa.me/14437877678?text=HELLO&lang=en"
-                    >1-443-787-7678</a
-                >.
-            </p>
-        </BentoCard>
-
-        <BentoCard title="Disaster Distress Helpline" colSpan="lg:col-span-2">
-            <p>
-                The Substance Abuse and Mental Health Services Administration (a
-                government agency) operates the Disaster Distress Helpline,
-                which can be reached by calling or texting <a
-                    href="tel:+18009855990">1-800-985-5990</a
-                >.
-            </p>
-
-            <p>
-                Spanish speakers can call and press 2, and deaf and
-                hard-of-hearing people can reach out through <a
-                    href="https://vibrant.aslnow.io/app/8/10004">ASL Now</a
-                >.
-            </p>
-        </BentoCard>
-
-        <BentoCard title="The Trevor Project" colSpan="lg:col-span-2">
-            <p>
-                For LGBTQ young people, the Trevor Project can be reached by
-                phone at <a href="tel:+18664887386">1-866-488-7386</a>, by
-                texting <a href="sms:678678?body=START">START to 678-678</a>, or
-                by chatting online at <a
-                    href="https://www.thetrevorproject.org/get-help/"
-                    >thetrevorproject.org</a
-                >.
-            </p>
-        </BentoCard>
-
-        <LegalCard colSpan="md:col-span-2 lg:col-span-1" />
+        <LegalCard short colSpan="md:col-span-2" />
     </div>
 </Layout>
-<CardAnimation client:load />
-
-<style>
-    h1 {
-        width: 100%;
-        border-bottom: #51b0bd solid 0.15em;
-        padding-bottom: 0.2em;
-        margin-bottom: 0.2em;
-    }
-</style>

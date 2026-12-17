@@ -1,20 +1,36 @@
 ---
 import PostHog from "../components/PostHog.astro";
+import { photoVersion } from "../lib/preview";
+import { roles } from "../lib/brand";
 
 interface Props {
     title?: string;
     description?: string;
     // Link preview title, if it should differ from the page title
     ogTitle?: string;
+    // Link preview image, if it isn't the one for the homepage
+    ogImage?: { path: string; alt: string };
 }
 
-const { title, description, ogTitle } = Astro.props;
+const {
+    title,
+    description,
+    ogTitle,
+    ogImage = {
+        path: "/og/home.png",
+        alt: "Ben Soyka: computer science, photography, and plenty of side quests",
+    },
+} = Astro.props;
 
 const siteTitle = "Ben Soyka";
 const pageTitle = title ? `${title} — ${siteTitle}` : siteTitle;
 
 // Pages are served without a trailing slash (see html_handling in wrangler.jsonc)
 const path = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const previewImage = new URL(
+    `${ogImage.path}?v=${await photoVersion()}`,
+    "https://bensoyka.com",
+);
 const canonical = new URL(path, "https://bensoyka.com");
 ---
 
@@ -29,6 +45,21 @@ const canonical = new URL(path, "https://bensoyka.com");
         <meta name="generator" content={Astro.generator} />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
+        <meta
+            name="theme-color"
+            content={roles.page.light}
+            media="(prefers-color-scheme: light)"
+        />
+        <meta
+            name="theme-color"
+            content={roles.page.dark}
+            media="(prefers-color-scheme: dark)"
+        />
+
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
         <title>{pageTitle}</title>
         {description && <meta name="description" content={description} />}
 
@@ -39,6 +70,11 @@ const canonical = new URL(path, "https://bensoyka.com");
         <meta property="og:site_name" content={siteTitle} />
         <meta property="og:title" content={ogTitle ?? pageTitle} />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content={previewImage.href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogImage.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta property="og:url" content={canonical.href} />
         {
             description && (
@@ -48,8 +84,17 @@ const canonical = new URL(path, "https://bensoyka.com");
 
         {import.meta.env.PROD && <PostHog />}
     </head>
-    <body class="bg-light color-dark font-sans">
+    <body class="bg-page color-ink font-sans">
         <slot />
+
+        <script>
+            // Easter egg: a hello for anyone who opens the developer tools
+            console.log(
+                "%cHi there!%c\nSince you're already looking under the hood, here's the source: https://gh.bsoyka.me/website\nFound a security issue? https://bensoyka.com/security\nJust want to say hi? ben@bensoyka.com",
+                "font-size: 1.5em; font-weight: bold;",
+                "",
+            );
+        </script>
     </body>
 </html>
 
@@ -62,29 +107,68 @@ const canonical = new URL(path, "https://bensoyka.com");
         margin-top: 0.5em;
     }
 
-    a:not(.btn-primary) {
-        position: relative;
-        color: #507dbc !important;
+    a:not([class*="btn-"]) {
+        color: var(--link);
+    }
 
+    // Titles get the display font
+    .heading {
+        font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+        font-weight: 700;
+        line-height: 1.2;
+        text-wrap: balance;
+        margin-bottom: 0.5em;
+    }
+
+    // Only a page's main title gets the short teal bar
+    h1.heading {
         &::after {
             content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 0.1em;
-            background-color: #507dbc;
-            transition: width 0.3s ease;
-        }
-
-        &:hover::after {
-            width: 100%;
+            display: block;
+            width: 1.75em;
+            height: 0.17em;
+            margin-top: 0.3em;
+            border-radius: 1em;
+            background-color: var(--accent);
         }
     }
 
-    // Hide cards initially to prevent flash before animation
-    [data-animate-cards] > * {
-        opacity: 0;
-        transform: translateY(20px);
+    // Text links draw an underline on hover. It's a background rather than a
+    // positioned element so that it follows links that wrap onto several lines.
+    // Add "link-plain" to links that wrap icons, images, or cards.
+    a:not([class*="btn-"], .link-plain) {
+        background: linear-gradient(currentColor, currentColor) no-repeat 0 100% /
+            0 0.1em;
+        background-origin: content-box;
+        transition: background-size 0.3s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-size: 100% 0.1em;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    // Cards fade in one after another, without waiting for JavaScript
+    @keyframes card-in {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        [data-animate-cards] > * {
+            animation: card-in 0.5s ease-out backwards;
+
+            @for $i from 2 through 12 {
+                &:nth-child(#{$i}) {
+                    animation-delay: #{($i - 1) * 0.06}s;
+                }
+            }
+        }
     }
 </style>

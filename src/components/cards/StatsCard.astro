@@ -1,0 +1,300 @@
+---
+// The difference I've made, as a few big numbers that rotate. See
+// src/pages/index.astro for what belongs here.
+import Stat from "../Stat.astro";
+---
+
+<section
+    id="stats-card"
+    class="stats bg-primary color-white col-span-2 p-6 rounded-lg flex flex-col gap-3"
+    aria-roledescription="carousel"
+    aria-label="Ben by the numbers"
+>
+    <ul class="track flex gap-x-12 flex-1 items-center overflow-x-auto">
+        <li>
+            <h2>
+                <strong class="font-display"
+                    ><Stat
+                        path="volunteering.overall.hours_total"
+                        fallback="293"
+                    /></strong
+                > volunteer hours
+            </h2>
+            <p>
+                From earning Eagle&nbsp;Scout to leading the <a
+                    href="https://gopherlink.umn.edu/4567/home/"
+                    >Twin Cities Rotaract Club</a
+                >
+            </p>
+        </li>
+        <li>
+            <h2>
+                <strong class="font-display"
+                    ><Stat
+                        path="volunteering.ctl.people_helped_total"
+                        fallback="36"
+                    /></strong
+                > people supported in crisis
+            </h2>
+            <p>
+                As a trained <a href="https://www.crisistextline.org/"
+                    >Crisis Text Line</a
+                > counselor
+            </p>
+        </li>
+        <li>
+            <h2>
+                <strong class="font-display"
+                    ><Stat
+                        path="volunteering.fmsc.meals_total"
+                        fallback="144,288"
+                    /></strong
+                > meals packed
+            </h2>
+            <p>
+                At Feed My Starving Children sessions I've attended
+            </p>
+        </li>
+        <li>
+            <h2>
+                <strong class="font-display"
+                    ><Stat path="geocaching.finds_total" fallback="354" /></strong
+                > geocaches found
+            </h2>
+            <p>
+                And the ones I've hidden have been found <Stat
+                    path="geocaching.hides.found_logs_total"
+                    fallback="966"
+                /> times
+            </p>
+        </li>
+    </ul>
+
+    <div data-controls class="flex items-center gap-1 -ml-2" hidden>
+        <button type="button" data-prev aria-label="Previous stat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"
+                ><path d="M15 6l-6 6l6 6"></path></svg
+            >
+        </button>
+        <button type="button" data-toggle aria-label="Pause rotation">
+            <svg viewBox="0 0 24 24" aria-hidden="true" data-icon="pause"
+                ><path d="M8 5v14"></path><path d="M16 5v14"></path></svg
+            >
+            <svg viewBox="0 0 24 24" aria-hidden="true" data-icon="play"
+                ><path d="M7 4v16l13 -8z"></path></svg
+            >
+        </button>
+        <button type="button" data-next aria-label="Next stat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"
+                ><path d="M9 6l6 6l-6 6"></path></svg
+            >
+        </button>
+        <span data-dots class="flex gap-2 ml-auto" aria-hidden="true"></span>
+    </div>
+</section>
+
+<script>
+    const card = document.querySelector<HTMLElement>("#stats-card")!;
+    const track = card.querySelector<HTMLElement>(".track")!;
+    const count = track.children.length;
+    const controls = card.querySelector<HTMLElement>("[data-controls]")!;
+    const toggle = card.querySelector<HTMLElement>("[data-toggle]")!;
+    const dots = card.querySelector<HTMLElement>("[data-dots]")!;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let playing = !reducedMotion;
+    let engaged = false;
+
+    // The distance from one stat to the next, including the gap
+    const stride = () =>
+        track.clientWidth + parseFloat(getComputedStyle(track).columnGap);
+
+    const current = () => Math.round(track.scrollLeft / stride());
+
+    // Where the track is headed, so that quick clicks each count
+    let goal = 0;
+    let settled: number;
+
+    const go = (index: number) => {
+        goal = (index + count) % count;
+        track.scrollTo({
+            left: goal * stride(),
+            behavior: reducedMotion ? "auto" : "smooth",
+        });
+    };
+
+    const setPlaying = (value: boolean) => {
+        playing = value;
+        card.dataset.playing = String(value);
+        toggle.setAttribute(
+            "aria-label",
+            value ? "Pause rotation" : "Start rotation",
+        );
+    };
+
+    const updateDots = () =>
+        [...dots.children].forEach((dot, index) =>
+            dot.classList.toggle("active", index === current()),
+        );
+
+    dots.append(
+        ...Array.from({ length: count }, () => document.createElement("span")),
+    );
+    controls.hidden = false;
+    setPlaying(playing);
+    updateDots();
+
+    track.addEventListener(
+        "scroll",
+        () => {
+            updateDots();
+            clearTimeout(settled);
+            settled = window.setTimeout(() => (goal = current()), 150);
+        },
+        { passive: true },
+    );
+    toggle.addEventListener("click", () => setPlaying(!playing));
+
+    // Stay on the same stat when the card changes size
+    new ResizeObserver(() =>
+        track.scrollTo({ left: goal * stride(), behavior: "instant" }),
+    ).observe(track);
+
+    // Choosing a stat yourself stops the rotation
+    const step = (offset: number) => () => {
+        setPlaying(false);
+        go(goal + offset);
+    };
+    card.querySelector("[data-prev]")!.addEventListener("click", step(-1));
+    card.querySelector("[data-next]")!.addEventListener("click", step(1));
+    track.addEventListener("touchstart", () => setPlaying(false), {
+        passive: true,
+    });
+
+    // Hold still while someone is reading or tabbing through it
+    const hold = () => {
+        engaged = card.matches(":hover") || card.matches(":focus-within");
+    };
+    for (const event of ["mouseenter", "mouseleave", "focusin", "focusout"]) {
+        card.addEventListener(event, () => requestAnimationFrame(hold));
+    }
+
+    // Count each number up the first time it comes into view
+    const countUp = (element: HTMLElement) => {
+        const target = Number(element.textContent!.replace(/\D/g, ""));
+        const start = performance.now();
+        let shown = element.textContent;
+
+        const frame = (now: number) => {
+            // Stop if the live number arrived in the meantime
+            if (element.textContent !== shown) return;
+
+            const progress = Math.min(Math.max(now - start, 0) / 1400, 1);
+            const eased = 1 - (1 - progress) ** 3;
+            shown = Math.round(target * eased).toLocaleString("en-US");
+            element.textContent = shown;
+            if (progress < 1) requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+    };
+
+    if (!reducedMotion) {
+        const observer = new IntersectionObserver((entries) => {
+            for (const { target, intersectionRatio } of entries) {
+                if (intersectionRatio === 0) continue;
+                observer.unobserve(target);
+                countUp(target as HTMLElement);
+            }
+        });
+        track
+            .querySelectorAll("strong [data-stat]")
+            .forEach((number) => observer.observe(number));
+    }
+
+    setInterval(() => {
+        if (playing && !engaged && !document.hidden) go(goal + 1);
+    }, 6000);
+</script>
+
+<style>
+    .track {
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .track::-webkit-scrollbar {
+        display: none;
+    }
+
+    li {
+        flex: 0 0 100%;
+        margin-top: 0;
+        scroll-snap-align: start;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    h2 strong {
+        display: block;
+        font-size: 4.5rem;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 0.1em;
+    }
+
+    li p {
+        margin-top: 0.25rem;
+    }
+
+    a {
+        color: inherit !important;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        background: none !important;
+    }
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 999px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: rgb(255 255 255 / 0.15);
+    }
+
+    [data-playing="true"] [data-icon="play"],
+    [data-playing="false"] [data-icon="pause"] {
+        display: none;
+    }
+
+    svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    [data-dots] :global(span) {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 999px;
+        background-color: rgb(255 255 255 / 0.4);
+    }
+
+    [data-dots] :global(.active) {
+        background-color: #fff;
+    }
+</style>

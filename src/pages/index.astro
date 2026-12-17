@@ -4,32 +4,49 @@ import Intro from "../components/cards/IntroCard.astro";
 import Now from "../components/cards/NowCard.astro";
 import Photography from "../components/cards/PhotographyCard.astro";
 import Writing from "../components/cards/WritingCard.astro";
-import Volunteering from "../components/cards/VolunteeringCard.astro";
+import Stats from "../components/cards/StatsCard.astro";
+import OffTheClock from "../components/cards/OffTheClockCard.astro";
 import Help from "../components/cards/HelpCard.astro";
 import Facts from "../components/cards/FactsCard.astro";
 import Legal from "../components/cards/LegalCard.astro";
-import CardAnimation from "../components/CardAnimation.svelte";
+
+// Each card has its own job, so that nothing shows up twice. Before adding
+// something new, find the one place where it fits best:
+//
+// - Intro: who I am in a few sentences, and how to reach me.
+// - Right now: my current roles. Update it, and its date, when they change.
+// - Photography: my photo work, including the Unsplash download count.
+// - Stats: the difference I've made, as a few big numbers. Each one needs a live
+//   stat in Statistician and a line of context.
+// - Writing: my latest articles.
+// - Off the clock: what I do for fun, starting with a verb ("Climbing"). Only
+//   things I'm really doing these days, and about 10 of them, so that each comes
+//   around often. Opinions and one-time achievements are fun facts instead.
+// - Help: what visitors can come to me for.
+// - Fun facts: things nobody would guess from the rest of the page, like opinions,
+//   stories, and surprising credentials. They live in Statistician, in
+//   funcs/common/static_facts.json: https://github.com/bsoyka/statistician
 ---
 
 <Layout
     description="Ben Soyka is a computer science student at the University of Minnesota, a software engineer intern, a photographer, and a student leader."
 >
     <div
-        class="max-w-7xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-4"
+        class="max-w-7xl mx-auto p-3 md:p-6 grid grid-cols-2 gap-4 md:grid-cols-4"
         id="cards"
         data-animate-cards
     >
         <Intro />
         <Now />
         <Photography />
-        <Volunteering />
+        <Stats />
         <Writing />
+        <OffTheClock />
         <Help />
         <Facts />
-        <Legal colSpan="md:col-span-3 lg:col-span-4" inline />
+        <Legal colSpan="col-span-2 md:col-span-4" inline />
     </div>
 </Layout>
-<CardAnimation client:load />
 
 <script>
     // Refresh the numbers marked with data-stat from the Statistician API.
@@ -42,13 +59,27 @@ import CardAnimation from "../components/CardAnimation.svelte";
             .then((stats) => {
                 if (!stats) return;
 
+                // What I'm watching and reading comes and goes, so show only
+                // what's set
+                if (stats.now) {
+                    document
+                        .querySelectorAll<HTMLElement>("[data-now]")
+                        .forEach((item) => {
+                            item.hidden = !stats.now[item.dataset.now!];
+                        });
+                }
+
                 targets.forEach((target) => {
                     const value = target
                         .dataset.stat!.split(".")
                         .reduce((node, key) => node?.[key], stats);
 
-                    if (typeof value === "number") {
-                        target.textContent = value.toLocaleString("en-US");
+                    if (typeof value === "string") {
+                        target.textContent = value;
+                    } else if (typeof value === "number") {
+                        target.textContent = value.toLocaleString("en-US", {
+                            maximumFractionDigits: 0,
+                        });
                     }
                 });
             })

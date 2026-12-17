@@ -1,0 +1,23 @@
+---
+// My logo and name, linking to the homepage. It goes first in the grid on every
+// page except the homepage, which introduces me itself, and the 404 page, which
+// has its own button. Anything inside it goes on the other side, such as the logo
+// of a group the page is for.
+---
+
+<header
+    class="col-span-full flex items-center justify-between gap-4 px-1 pt-1 md:pt-0"
+>
+    <a
+        href="/"
+        class="link-plain group inline-flex items-center gap-2.5 rounded-lg"
+        aria-label="Ben Soyka, homepage"
+    >
+        <img src="/logo.svg" alt="" width="36" height="36" class="size-9" />
+        <span
+            class="font-display font-bold text-xl color-ink group-hover:color-link transition-colors duration-200"
+            >Ben Soyka</span
+        >
+    </a>
+    <slot />
+</header>

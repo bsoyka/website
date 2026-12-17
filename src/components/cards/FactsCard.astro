@@ -1,36 +1,10 @@
 ---
+// Things nobody would guess from the rest of the page. The facts come from
+// Statistician. See src/pages/index.astro for what belongs here.
 import BentoCard from "../BentoCard.astro";
 import FactsCardContent from "../FactsCardContent.svelte";
 ---
 
-<BentoCard title="Fun facts" colSpan="md:col-span-3 lg:col-span-2">
+<BentoCard title="Fun facts" tone="warm" colSpan="col-span-2">
     <FactsCardContent client:load />
 </BentoCard>
-
-<script>
-    import { animate } from "motion";
-
-    const onPageLoad = () => {
-        const cardsContainer = document.querySelector("#facts");
-        if (cardsContainer) {
-            const cards = Array.from(cardsContainer.children);
-            cards.forEach((card, index) => {
-                animate(
-                    card,
-                    {
-                        opacity: [0, 1],
-                        transform: ["translateX(40px)", "translateX(0)"],
-                    },
-                    {
-                        duration: 0.5,
-                        delay: 0.9 + index * 0.1,
-                    },
-                );
-            });
-        }
-    };
-
-    if (typeof window !== "undefined") {
-        window.addEventListener("load", onPageLoad);
-    }
-</script>

@@ -1,0 +1,161 @@
+---
+// The ways to pay me, as one list. Rows open an app or website, or copy my email
+// address for Zelle, which can't be linked to.
+import BentoCard from "./BentoCard.astro";
+import Icon from "./Icon.astro";
+import PaymentIcon, { type PaymentLogo } from "./PaymentIcon.astro";
+
+interface Props {
+    // Starts the Apple Cash text, before the instructions
+    textPrefix?: string;
+    // Fills in the message in the Venmo app
+    venmoNote?: string;
+    // The last row, for paying in person
+    cash: { label: string; detail: string };
+    colSpan?: string;
+}
+
+const { textPrefix = "", venmoNote, cash, colSpan } = Astro.props;
+
+const email = "ben@bensoyka.com";
+const text = `${textPrefix}Tap the + icon and select Apple Cash to make your payment. You can delete this part of the text.`;
+const note = venmoNote ? `&note=${encodeURIComponent(venmoNote)}` : "";
+
+const methods = [
+    {
+        label: "Apple Cash",
+        detail: email,
+        logo: "apple-cash",
+        link: `imessage:${email}?body=${encodeURIComponent(text)}`,
+    },
+    {
+        label: "Venmo",
+        detail: "@bsoyka",
+        logo: "venmo",
+        link: "https://venmo.com/bsoyka",
+        deepLink: `venmo://paycharge?txn=pay&recipients=bsoyka${note}`,
+    },
+    {
+        label: "Cash App",
+        detail: "$bsoyka",
+        logo: "cash-app",
+        link: "https://cash.app/$bsoyka",
+    },
+    {
+        label: "PayPal",
+        detail: "@BSoyka",
+        logo: "paypal",
+        link: "https://paypal.me/BSoyka",
+    },
+    { label: "Zelle", detail: email, logo: "zelle", copy: email },
+    cash,
+] as {
+    label: string;
+    detail: string;
+    logo?: PaymentLogo;
+    link?: string;
+    deepLink?: string;
+    copy?: string;
+}[];
+---
+
+<BentoCard colSpan={colSpan}>
+    <ul class="-mx-3 -my-2">
+        {
+            methods.map(({ label, detail, logo, link, deepLink, copy }) => {
+                const Tag = link ? "a" : copy ? "button" : "div";
+                return (
+                    <li class="m-0!">
+                        <Tag
+                            href={link}
+                            type={copy && "button"}
+                            data-deep-link={deepLink}
+                            data-copy={copy}
+                            class:list={[
+                                "link-plain group flex items-center gap-4 w-full px-3 py-2.5 text-left rounded-lg",
+                                (link || copy) &&
+                                    "cursor-pointer hover:bg-page transition-colors duration-200",
+                            ]}
+                        >
+                            <span class="flex items-center justify-center shrink-0 size-11 rounded-full overflow-hidden bg-cool color-link">
+                                {logo ? (
+                                    <PaymentIcon name={logo} />
+                                ) : (
+                                    <Icon name="cash" />
+                                )}
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block font-medium leading-snug color-ink">
+                                    {label}
+                                </span>
+                                <span class="block text-sm text-muted">
+                                    {detail}
+                                </span>
+                            </span>
+                            {(link || copy) && (
+                                <span class="flex items-center gap-1.5 shrink-0 ml-auto text-sm font-medium color-link">
+                                    <span role={copy && "status"}>
+                                        {copy ? "Copy" : "Open"}
+                                    </span>
+                                    {copy ? (
+                                        <>
+                                            <Icon name="copy" class="size-5" />
+                                            <Icon name="check" class="size-5" />
+                                        </>
+                                    ) : (
+                                        <Icon
+                                            name="arrow-right"
+                                            class="size-5 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                                        />
+                                    )}
+                                </span>
+                            )}
+                        </Tag>
+                    </li>
+                );
+            })
+        }
+    </ul>
+</BentoCard>
+
+<style>
+    [data-copy]:not([data-copied]) [role="status"] ~ :global(svg:last-child),
+    [data-copied] [role="status"] + :global(svg) {
+        display: none;
+    }
+</style>
+
+<script>
+    document
+        .querySelectorAll<HTMLButtonElement>("button[data-copy]")
+        .forEach((button) => {
+            const status = button.querySelector("[role=status]")!;
+            let timer = 0;
+            button.addEventListener("click", async () => {
+                await navigator.clipboard.writeText(button.dataset.copy!);
+                button.toggleAttribute("data-copied", true);
+                status.textContent = "Copied";
+                clearTimeout(timer);
+                timer = window.setTimeout(() => {
+                    button.removeAttribute("data-copied");
+                    status.textContent = "Copy";
+                }, 2000);
+            });
+        });
+
+    document
+        .querySelectorAll<HTMLAnchorElement>("a[data-deep-link]")
+        .forEach((link) => {
+            link.addEventListener("click", (event) => {
+                event.preventDefault();
+
+                // Try to open the app
+                window.location.href = link.dataset.deepLink!;
+
+                // Go to the website shortly after, in case that didn't work
+                setTimeout(() => {
+                    window.location.href = link.href;
+                }, 500);
+            });
+        });
+</script>

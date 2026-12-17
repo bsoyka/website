@@ -1,8 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import BentoCard from "../components/BentoCard.astro";
 import LegalCard from "../components/cards/LegalCard.astro";
-import CardAnimation from "../components/CardAnimation.svelte";
 ---
 
 <Layout
@@ -14,8 +14,10 @@ import CardAnimation from "../components/CardAnimation.svelte";
         id="cards"
         data-animate-cards
     >
+        <SiteHeader />
+
         <BentoCard colSpan="md:col-span-2 lg:col-span-3">
-            <h1 class="text-3xl font-bold">Minnesota Voting</h1>
+            <h1 class="heading text-4xl md:text-5xl">Minnesota Voting</h1>
             <p>
                 I firmly believe everyone who can vote should vote! Local and
                 national politics shape our lives, whether we like it or not, so
@@ -34,39 +36,37 @@ import CardAnimation from "../components/CardAnimation.svelte";
             <p>
                 If you're not able to vote in person on election day, it's
                 really easy to vote with an absentee ballot (by mail). Check the{" "}
-                <a href="https://www.sos.mn.gov/elections-voting/">
-                    Secretary of State's website
-                </a>{" "}
+                <a href="https://www.sos.mn.gov/elections-voting/"
+                    >Secretary of State's website</a
+                >{" "}
                 for upcoming election dates and deadlines.
             </p>
 
             <ol>
                 <li>
                     <strong>Request a ballot</strong>{" "}
-                    <a href="https://sos.mn.gov/elections-voting/other-ways-to-vote/online-absentee-application/">
-                        online
-                    </a>{" "}
+                    <a href="https://sos.mn.gov/elections-voting/other-ways-to-vote/online-absentee-application/"
+                        >online</a
+                    >{" "}
                     or{" "}
-                    <a href="https://sos.mn.gov/media/2444/english-regular-absentee-ballot-application.pdf">
-                        by mail
-                    </a>
-                    .
+                    <a href="https://sos.mn.gov/media/2444/english-regular-absentee-ballot-application.pdf"
+                        >by mail</a
+                    >.
                 </li>
                 <li>
                     <strong>Track your ballot</strong>{" "}
-                    <a href="https://sos.mn.gov/elections-voting/other-ways-to-vote/track-your-ballot/">
-                        online
-                    </a>{" "}
+                    <a href="https://sos.mn.gov/elections-voting/other-ways-to-vote/track-your-ballot/"
+                        >online</a
+                    >{" "}
                     as it's mailed to you.
                 </li>
                 <li>
                     <strong>Find a witness.</strong> It can be any adult who is
                     a U.S. citizen, or a notary. (I'm a notary public in
                     Minnesota and will gladly{" "}
-                    <a href="https://cal.com/bsoyka/notary">
-                        witness absentee ballot signings for free
-                    </a>
-                    .)
+                    <a href="https://cal.com/bsoyka/notary"
+                        >witness absentee ballot signings for free</a
+                    >.)
                 </li>
                 <li>
                     <strong>Vote!</strong> Show your witness your blank ballot,
@@ -84,13 +84,3 @@ import CardAnimation from "../components/CardAnimation.svelte";
         <LegalCard colSpan="md:col-span-2 lg:col-span-3" />
     </div>
 </Layout>
-<CardAnimation client:load />
-
-<style>
-    h1 {
-        width: 100%;
-        border-bottom: #51b0bd solid 0.15em;
-        padding-bottom: 0.2em;
-        margin-bottom: 0.2em;
-    }
-</style>

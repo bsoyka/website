@@ -1,22 +1,311 @@
 ---
-import BentoCard from "../BentoCard.astro";
 import Stat from "../Stat.astro";
+import { photos } from "../../lib/photos";
+import PhotographyBar from "../PhotographyBar.astro";
+import PhotographyLogo from "../PhotographyLogo.astro";
+
+const widths = [640, 960, 1280];
+const sized = (src: string, width: number) =>
+    `${src}?auto=format&fit=max&q=50&w=${width}`;
 ---
 
-<BentoCard title="Photography">
-    <p>
-        I run Ben Soyka Photography, shooting portraits and events, with over
-        100 client galleries delivered. See my work and book a session at <a
-            href="https://soyka.photos">soyka.photos</a
-        >.
-    </p>
-    <p>
-        My free photos on <a href="https://unsplash.com/@bsoyka">Unsplash</a> have
-        been downloaded <strong
-            ><Stat
-                path="photography.unsplash.downloads_total"
-                fallback="33,172"
-            /></strong
-        > times.
-    </p>
-</BentoCard>
+<div
+    id="photo-tile"
+    class="photo-tile col-span-2 md:row-span-2 relative isolate rounded-lg flex items-end min-h-120"
+>
+    {
+        photos.map((photo, index) => (
+            <div data-photo hidden={index > 0}>
+                <img
+                    src={sized(photo.src, 1280)}
+                    srcset={widths
+                        .map((width) => `${sized(photo.src, width)} ${width}w`)
+                        .join(", ")}
+                    sizes="(min-width: 768px) and (max-width: 1023px) 950px, 730px"
+                    alt={photo.alt}
+                    loading="lazy"
+                    class="absolute inset-0 w-full h-full object-cover rounded-lg"
+                    style={`object-position: ${photo.position}`}
+                />
+                <div class="notch absolute z-10 flex gap-2">
+                    <details>
+                        <summary
+                            class="btn-icon"
+                            aria-label="About this photo"
+                            title="About this photo"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                                <path d="M12 9h.01" />
+                                <path d="M11 12h1v4h1" />
+                            </svg>
+                        </summary>
+                        <div class="info absolute top-full w-64 p-4 bg-card color-ink rounded-lg shadow-lg text-sm">
+                            <p class="font-medium text-base leading-snug">
+                                {photo.title}
+                            </p>
+                            <ul class="mt-2 text-muted">
+                                {photo.location && <li>{photo.location}</li>}
+                                {photo.camera && <li>{photo.camera}</li>}
+                                {photo.date && <li>Published {photo.date}</li>}
+                            </ul>
+                            {photo.unsplashId && (
+                                <p class="mt-3">
+                                    <a
+                                        href={`https://unsplash.com/photos/${photo.unsplashId}`}
+                                        >View on Unsplash</a
+                                    >
+                                </p>
+                            )}
+                        </div>
+                    </details>
+                    {photo.unsplashId && (
+                        <a
+                            class="btn-icon"
+                            href={`https://unsplash.com/photos/${photo.unsplashId}/download?force=true`}
+                            aria-label="Download this photo for free"
+                            title="Download this photo for free"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+                                <path d="M7 11l5 5l5 -5" />
+                                <path d="M12 4l0 12" />
+                            </svg>
+                        </a>
+                    )}
+                    <button
+                        type="button"
+                        class="btn-icon"
+                        data-next-photo
+                        aria-label="Show another photo"
+                        title="Show another photo"
+                        hidden
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+                            <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        ))
+    }
+    <div class="caption relative w-full p-6 pt-20 rounded-b-lg">
+        <div class="flex items-center gap-4">
+            <PhotographyLogo logo="icon" on="dark" alt="" class="size-19 -m-2" />
+            <div>
+                <h2 class="font-display text-4xl font-bold leading-none">
+                    Photography
+                </h2>
+                <PhotographyBar on="dark" class="mt-3" />
+            </div>
+        </div>
+        <p class="mt-4">
+            Portraits and events, with over 100 client galleries delivered. My
+            free photos on <a href="https://unsplash.com/@bsoyka">Unsplash</a> have
+            been downloaded <strong
+                ><Stat
+                    path="photography.unsplash.downloads_total"
+                    fallback="33,416"
+                /></strong
+            > times.
+        </p>
+        <p class="mt-4">
+            <a class="btn-light" href="https://soyka.photos"
+                >See my work and book a session</a
+            >
+        </p>
+    </div>
+</div>
+
+{/* Inline so that the photo is picked before the first one starts loading */}
+<script is:inline>
+    (() => {
+        const items = document.querySelectorAll("#photo-tile [data-photo]");
+        const pick = Math.floor(Math.random() * items.length);
+        items.forEach((item, index) => {
+            item.hidden = index !== pick;
+        });
+    })();
+</script>
+
+<script>
+    // Close the photo info on Escape or a click elsewhere
+    const open = () =>
+        document.querySelector<HTMLDetailsElement>("#photo-tile details[open]");
+
+    document.addEventListener("click", (event) => {
+        const details = open();
+        if (details && !details.contains(event.target as Node)) {
+            details.open = false;
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        const details = open();
+        if (details && event.key === "Escape") {
+            details.open = false;
+            details.querySelector("summary")?.focus();
+        }
+    });
+
+    // Bring in the next photo, fading it in over the current one
+    const photos = [
+        ...document.querySelectorAll<HTMLElement>("#photo-tile [data-photo]"),
+    ];
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let current = photos.findIndex((photo) => !photo.hidden);
+    let busy = false;
+
+    const parts = (photo: HTMLElement) => ({
+        image: photo.querySelector("img")!,
+        button: photo.querySelector<HTMLElement>("[data-next-photo]")!,
+    });
+
+    const upcoming = () => photos[(current + 1) % photos.length];
+
+    const load = () => {
+        parts(upcoming()).image.loading = "eager";
+    };
+
+    const showNext = async () => {
+        if (busy) return;
+        busy = true;
+
+        const from = photos[current];
+        const to = upcoming();
+        const { image, button } = parts(to);
+        const old = parts(from);
+
+        // Turn the arrows while the photo loads
+        const spin = reducedMotion.matches
+            ? undefined
+            : old.button.firstElementChild!.animate(
+                  { rotate: ["0deg", "360deg"] },
+                  { duration: 700, iterations: Infinity, easing: "ease-in-out" },
+              );
+        load();
+        try {
+            await image.decode();
+        } catch {
+            // Show it anyway, so a slow or broken photo can't block the button
+        }
+        spin?.cancel();
+
+        old.image.style.zIndex = "-1";
+        to.hidden = false;
+        button.focus({ preventScroll: true });
+        if (!reducedMotion.matches) {
+            await image.animate(
+                { opacity: [0, 1] },
+                { duration: 400, easing: "ease" },
+            ).finished;
+        }
+        from.hidden = true;
+        old.image.style.zIndex = "";
+
+        current = photos.indexOf(to);
+        busy = false;
+    };
+
+    if (photos.length > 1) {
+        for (const photo of photos) {
+            const { button } = parts(photo);
+            button.hidden = false;
+            button.addEventListener("click", showNext);
+            button.addEventListener("pointerenter", load);
+            button.addEventListener("focus", load);
+        }
+    }
+</script>
+
+<style>
+    /* Shows while the photo loads */
+    .photo-tile {
+        background-color: #16273f;
+    }
+
+    /* A cutout in the corner of the photo. It overlaps the edge by a pixel so
+       that no sliver of the photo shows around it. */
+    .notch {
+        --gap: 0.75rem;
+        --curve: 1rem;
+        top: -1px;
+        right: -1px;
+        padding: 1px 1px var(--gap) var(--gap);
+        background-color: var(--page);
+        border-bottom-left-radius: calc(1.375rem + var(--gap));
+    }
+
+    /* The curves where the cutout meets the edges of the photo. Like the notch,
+       each one reaches a pixel past the photo, but the curve itself stops exactly
+       at the edge. */
+    .notch::before,
+    .notch::after {
+        content: "";
+        position: absolute;
+        width: calc(var(--curve) + 1px);
+        height: calc(var(--curve) + 1px);
+        background: radial-gradient(
+            circle at 0 100%,
+            transparent calc(var(--curve) - 0.25px),
+            var(--page) calc(var(--curve) + 0.25px)
+        );
+    }
+
+    .notch::before {
+        top: calc(100% - 1px);
+        right: 0;
+    }
+
+    .notch::after {
+        top: 0;
+        right: calc(100% - 1px);
+    }
+
+    .caption {
+        color: #fff;
+        background: linear-gradient(
+            to top,
+            rgb(4 8 15 / 0.9),
+            rgb(4 8 15 / 0.7) 65%,
+            transparent
+        );
+    }
+
+    .caption a:not(.btn-light) {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        background: none;
+    }
+
+    summary,
+    button {
+        cursor: pointer;
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .btn-icon svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* Line the panel up with the right edge of the buttons */
+    .info {
+        right: 1px;
+    }
+
+    .info li + li {
+        margin-top: 0.1em;
+    }
+</style>

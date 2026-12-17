@@ -1,0 +1,41 @@
+---
+// My photography logo, loaded straight from my brand repo's published files.
+// A new version there shows up here without rebuilding this site.
+// https://github.com/bsoyka/bsoyka/tree/main/logos
+interface Props {
+    logo: "icon" | "horizontal" | "stacked" | "circle";
+    /** The background it sits on. By default, follows light and dark mode. */
+    on?: "light" | "dark";
+    alt?: string;
+    class?: string;
+}
+
+const {
+    logo,
+    on,
+    alt = "Ben Soyka Photography logo",
+    class: className,
+} = Astro.props;
+
+const url = (background: "light" | "dark") =>
+    `https://assets.bensoyka.com/logo/photography/${logo}-on-${background}.svg`;
+const [width, height] = logo === "horizontal" ? [1920, 735] : [1000, 1000];
+---
+
+<picture class="contents">
+    {
+        !on && (
+            <source
+                srcset={url("dark")}
+                media="(prefers-color-scheme: dark)"
+            />
+        )
+    }
+    <img
+        src={url(on ?? "light")}
+        alt={alt}
+        width={width}
+        height={height}
+        class={className}
+    />
+</picture>

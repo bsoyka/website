@@ -5,21 +5,31 @@ interface Props {
     colSpan?: string;
     classes?: string;
     inline?: boolean;
+    // Leave out everything but the essentials, to fit one line on narrow pages
+    short?: boolean;
 }
 
-const { colSpan, classes = "text-sm", inline = false } = Astro.props;
+const { colSpan, classes = "text-sm", inline = false, short = false } = Astro.props;
 ---
 
 <BentoCard classes={classes} colSpan={colSpan}>
-    <ul class:list={[inline && "legal-inline flex flex-col md:flex-row md:flex-wrap gap-x-6"]}>
-        <li>&copy; 2026 Ben Soyka. Some rights reserved.</li>
-        <li><a href="https://bensoyka.com/privacy">Privacy policy</a></li>
+    <ul class:list={[
+        inline && "legal-inline flex flex-col md:flex-row md:flex-wrap gap-x-6",
+        short && "legal-short flex flex-wrap gap-x-5 gap-y-2",
+    ]}>
+        <li>&copy; 2026 Ben Soyka{!short && ". Some rights reserved."}</li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/policies">All policies</a></li>
         <li><a href="https://gh.bsoyka.me/website">Website source</a></li>
         <li><a href="mailto:ben@bensoyka.com">Email me</a></li>
     </ul>
 </BentoCard>
 
 <style>
+    .legal-short li + li {
+        margin-top: 0;
+    }
+
     @media (min-width: 768px) {
         .legal-inline li + li {
             margin-top: 0;

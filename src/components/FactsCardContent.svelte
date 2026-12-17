@@ -49,31 +49,22 @@
 </script>
 
 {#if loading}
-    <p class="my-2 text-sm text-gray-500">Loading...</p>
+    <p class="my-2 text-sm text-muted">Loading...</p>
 {:else if facts === null}
-    <p class="my-2 text-sm text-gray-500">
+    <p class="my-2 text-sm text-muted">
         This card is unavailable right now, try again later.
     </p>
 {:else}
     <div>
         <ul class="my-2" id="facts">
             {#each currentFacts as fact}
-                <li class="max-w p-2 border border-gray-200 rounded-lg">
+                <li class="max-w p-2 bg-field rounded-lg">
                     {@html fact}
                 </li>
             {/each}
         </ul>
-        <div
-            class="flex flex-col sm:flex-row sm:items-center sm:justify-between mt-2 gap-2"
+        <button class="btn-ember mt-2" on:click={generateNewFacts}
+            >Generate New Facts</button
         >
-            <button class="btn-primary" on:click={generateNewFacts}
-                >Generate New Facts</button
-            >
-            <p class="text-sm">
-                Yes, the facts with stats are up-to-date. <a
-                    href="https://gh.bsoyka.me/statistician">See how.</a
-                >
-            </p>
-        </div>
     </div>
 {/if}

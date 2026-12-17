@@ -1,0 +1,40 @@
+---
+// Photography's version of the teal bar under other titles, in the colors of its
+// logo. It follows the visitor's color scheme unless `on` says what it sits on.
+import { photographyColors } from "../lib/brand";
+
+interface Props {
+    on?: "light" | "dark";
+    class?: string;
+}
+
+const { on, class: className } = Astro.props;
+---
+
+<div class:list={["bar flex rounded-full overflow-hidden", className]}>
+    {
+        photographyColors.map(({ light, dark }) => (
+            <span
+                class="flex-1"
+                style={`--light: ${on === "dark" ? dark : light}; --dark: ${on === "light" ? light : dark}`}
+            />
+        ))
+    }
+</div>
+
+<style>
+    .bar {
+        width: 8rem;
+        height: 0.375rem;
+    }
+
+    span {
+        background-color: var(--light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        span {
+            background-color: var(--dark);
+        }
+    }
+</style>

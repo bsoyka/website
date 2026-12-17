@@ -1,0 +1,31 @@
+---
+// A link as a full-width row: an icon, a label, and a line of detail. The icon can
+// also be an image, in the slot of the same name.
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+    icon?: IconName;
+    label: string;
+    detail: string;
+    link: string;
+}
+
+const { icon, label, detail, link } = Astro.props;
+---
+
+<a
+    href={link}
+    class="link-plain group flex items-center gap-4 px-3 py-2.5 rounded-lg hover:bg-page transition-colors duration-200"
+>
+    <span class="flex items-center justify-center shrink-0 size-11 rounded-full bg-cool">
+        <slot name="icon">{icon && <Icon name={icon} />}</slot>
+    </span>
+    <span>
+        <span class="block font-medium leading-snug color-ink">{label}</span>
+        <span class="block text-sm text-muted">{detail}</span>
+    </span>
+    <Icon
+        name="arrow-right"
+        class="size-5 shrink-0 ml-auto transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+    />
+</a>

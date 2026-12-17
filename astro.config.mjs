@@ -13,17 +13,14 @@ export default defineConfig({
     svelte(),
   ],
 
-  adapter: cloudflare(),
+  // Link preview images are drawn with a native module, which needs Node
+  adapter: cloudflare({ prerenderEnvironment: "node" }),
 
   // Keep HTML whitespace rules; the Astro 7 default ("jsx") drops line breaks
   // between inline elements, which can join words together.
   compressHTML: true,
 
   redirects: {
-    "/conduct": "https://github.com/bsoyka/policy/blob/main/code-of-conduct.md",
-    "/privacy": "https://github.com/bsoyka/policy/blob/main/privacy-policy.md",
-    "/security":
-      "https://github.com/bsoyka/policy/blob/main/security-policy.md",
     "/pay/%C2%A0": "https://bensoyka.com/pay",
     "/assets/profile-photo.jpg": "https://assets.bensoyka.com/photo/casual.jpg",
     "/cv.pdf": "https://assets.bensoyka.com/doc/cv.pdf",

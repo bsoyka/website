@@ -1,92 +1,103 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
 import BentoCard from "../../components/BentoCard.astro";
 import LegalCard from "../../components/cards/LegalCard.astro";
-import PaymentMethodCard from "../../components/PaymentMethodCard.astro";
-import imessageLogo from "../../assets/imessage-logo.svg";
-import cashAppLogo from "../../assets/cash-app-logo.svg";
-import paypalLogo from "../../assets/paypal-logo.webp";
-import venmoLogo from "../../assets/venmo-logo.png";
-import zelleLogo from "../../assets/zelle-logo.png";
-import CardAnimation from "../../components/CardAnimation.svelte";
+import RotaractLogo from "../../components/RotaractLogo.astro";
+import PaymentMethods from "../../components/PaymentMethods.astro";
 ---
 
 <Layout
-    title="TCRotaract Payments"
-    description="Payment methods for Twin Cities Rotaract Club dues and donations."
+    title="TCRotaract Dues"
+    description="How to pay Twin Cities Rotaract Club dues."
 >
     <div
-        class="max-w-xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+        class="max-w-2xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4"
         id="cards"
         data-animate-cards
     >
-        <BentoCard colSpan="md:col-span-2">
-            <p class="text-lg">
-                You can use any of these methods to pay the <a
-                    href="https://gopherlink.umn.edu/4567/home/"
-                    >Twin Cities Rotaract Club</a
-                >.
-                <strong
-                    >Please mention TCRotaract in all payment messages.</strong
-                >
-            </p>
+        <SiteHeader>
+            <a
+                href="https://gopherlink.umn.edu/4567/home/"
+                class="link-plain rounded-lg"
+            >
+                <RotaractLogo class="block h-12 w-auto" />
+            </a>
+        </SiteHeader>
 
-            <p>
-                Membership dues are $10 per academic year. Make sure to include
-                your UMN email address in your message.
+        <BentoCard>
+            <p class="text-sm mb-3">
+                <a href="/pay">&larr; All payment options</a>
             </p>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-5">
+                <div class="flex-1">
+                    <h1 class="heading text-4xl">
+                        Pay TCRotaract dues
+                    </h1>
+                    <p>
+                        Send $10 for the academic year with any of the methods
+                        below.
+                    </p>
+                    <p>
+                        <strong
+                            >Make sure your message has "TCRotaract" and your UMN
+                            email address</strong
+                        >, like this&nbsp;one.
+                    </p>
+                </div>
 
-            <p>
-                <a href="/pay"
-                    >&leftarrow; Not trying to pay TCRotaract? Go back.</a
+                {/* Looks like the payment screen people are about to see */}
+                <figure
+                    class="sample shrink-0 w-full max-w-60 mx-auto p-4 text-center rounded-2xl"
+                    aria-label="Example payment"
                 >
-            </p>
+                    <p class="text-sm text-muted">To Ben Soyka</p>
+                    <p class="font-display font-bold text-5xl leading-tight m-0!">
+                        $10
+                    </p>
+                    <div class="mt-2 p-3 text-left bg-page rounded-lg">
+                        <p class="text-sm text-muted">Message</p>
+                        <p class="mt-1!">
+                            <span class="club px-1.5 py-0.5 rounded font-medium"
+                                >TCRotaract dues</span
+                            >
+                        </p>
+                        <p class="mt-1.5!">
+                            <span
+                                class="bg-cool color-link px-1.5 py-0.5 rounded font-medium"
+                                >you@umn.edu</span
+                            >
+                        </p>
+                    </div>
+                </figure>
+            </div>
         </BentoCard>
 
-        <PaymentMethodCard
-            link="imessage:ben@bensoyka.com?body=Payment%20for%20TCRotaract.%20Tap%20the%20%2B%20icon%20and%20select%20Apple%20Cash%20to%20make%20your%20payment.%20You%20may%20modify%20this%20message%2C%20but%20please%20mention%20TCRotaract."
-            image={imessageLogo}
-            title="Apple Cash"
-        >
-            <code class="text-sm text-gray-600">ben@bensoyka.com</code>
-        </PaymentMethodCard>
+        <PaymentMethods
+            textPrefix="TCRotaract dues, [your UMN email address]. "
+            venmoNote="TCRotaract dues, "
+            cash={{ label: "Cash", detail: "Sorry, we can't accept checks" }}
+        />
 
-        <PaymentMethodCard
-            link="https://venmo.com/bsoyka"
-            deepLink="venmo://paycharge?txn=pay&recipients=bsoyka&note=Payment%20for%20TCRotaract"
-            image={venmoLogo}
-            title="Venmo"
-        >
-            <code class="text-sm text-gray-600">@bsoyka</code>
-        </PaymentMethodCard>
-
-        <PaymentMethodCard
-            link="https://cash.app/$bsoyka"
-            image={cashAppLogo}
-            title="Cash App"
-        >
-            <code class="text-sm text-gray-600">$bsoyka</code>
-        </PaymentMethodCard>
-
-        <PaymentMethodCard image={zelleLogo} title="Zelle">
-            <code class="text-sm text-gray-600">ben@bensoyka.com</code>
-        </PaymentMethodCard>
-
-        <PaymentMethodCard
-            link="https://paypal.me/BSoyka"
-            image={paypalLogo}
-            title="PayPal"
-        >
-            <code class="text-sm text-gray-600">@BSoyka</code>
-        </PaymentMethodCard>
-
-        <PaymentMethodCard title="Cash" />
-
-        <BentoCard colSpan="md:col-span-2" classes="text-sm text-gray-600">
-            We do not accept checks.
-        </BentoCard>
-
-        <LegalCard colSpan="md:col-span-2" />
+        <LegalCard short />
     </div>
 </Layout>
-<CardAnimation client:load />
+
+<style>
+    .sample {
+        border: 2px solid var(--ink);
+    }
+
+    /* Rotaract's pink */
+    .club {
+        background-color: #fbe1ea;
+        color: #8f0f40;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .club {
+            background-color: #4d1029;
+            color: #ffb8d2;
+        }
+    }
+</style>

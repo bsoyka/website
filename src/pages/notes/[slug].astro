@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
 import BentoCard from "../../components/BentoCard.astro";
 import LegalCard from "../../components/cards/LegalCard.astro";
 
@@ -23,24 +24,31 @@ const updatedText = updated.toLocaleDateString("en-US", {
 });
 ---
 
-<Layout title={title} ogTitle={title} description={summary}>
+<Layout
+    title={title}
+    ogTitle={title}
+    description={summary}
+    ogImage={{ path: `/og/${note.id}.png`, alt: `${title}, a note by Ben Soyka` }}
+>
     {/* No card animation here, so the text shows before any JavaScript loads */}
     <div class="max-w-2xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4">
+        <SiteHeader />
+
         <main>
             <BentoCard>
                 <article>
-                    <h1 class="text-3xl font-bold">{title}</h1>
+                    <h1 class="heading text-4xl md:text-5xl">{title}</h1>
                     <p class="text-xl">{summary}</p>
                     <div class="note-body">
                         <Content />
                     </div>
-                    <p class="updated text-sm text-gray-600">
+                    <p class="updated text-sm text-muted">
                         Last updated <time
                             datetime={updated.toISOString().slice(0, 10)}
                             >{updatedText}</time
                         >
                     </p>
-                    <p class="text-sm text-gray-600">
+                    <p class="text-sm text-muted">
                         &copy; Ben Soyka. Except for quoted material, this note
                         is licensed under <a
                             rel="license"
@@ -59,15 +67,6 @@ const updatedText = updated.toLocaleDateString("en-US", {
 </Layout>
 
 <style lang="scss">
-    h1 {
-        width: 100%;
-        border-bottom: #51b0bd solid 0.15em;
-        padding-bottom: 0.2em;
-        margin-bottom: 0.4em;
-        line-height: 1.2;
-        text-wrap: balance;
-    }
-
     .updated {
         margin-top: 1.5em;
     }
@@ -85,7 +84,7 @@ const updatedText = updated.toLocaleDateString("en-US", {
         :global(blockquote) {
             margin: 1.25em 0;
             padding-left: 1em;
-            border-left: #51b0bd solid 0.25em;
+            border-left: var(--accent) solid 0.25em;
         }
 
         // Keep footnote markers from pushing lines apart, with room to tap
@@ -103,7 +102,7 @@ const updatedText = updated.toLocaleDateString("en-US", {
         :global(.footnotes) {
             margin-top: 1.5em;
             padding-top: 1em;
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid var(--line);
             font-size: 0.875rem;
         }
 
@@ -130,7 +129,7 @@ const updatedText = updated.toLocaleDateString("en-US", {
 
         // Mark the footnote that was jumped to
         :global(li:target) {
-            background-color: #e3f1f3;
+            background-color: var(--cool);
         }
     }
 </style>

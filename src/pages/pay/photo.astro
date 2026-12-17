@@ -1,8 +1,10 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
 import BentoCard from "../../components/BentoCard.astro";
 import LegalCard from "../../components/cards/LegalCard.astro";
-import CardAnimation from "../../components/CardAnimation.svelte";
+import PhotographyBar from "../../components/PhotographyBar.astro";
+import PhotographyLogo from "../../components/PhotographyLogo.astro";
 ---
 
 <Layout
@@ -10,31 +12,43 @@ import CardAnimation from "../../components/CardAnimation.svelte";
     description="How to pay for Ben Soyka Photography services."
 >
     <div
-        class="max-w-xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+        class="max-w-2xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 md:grid-cols-2"
         id="cards"
         data-animate-cards
     >
+        <SiteHeader />
+
         <BentoCard colSpan="md:col-span-2">
+            <p class="text-sm mb-3">
+                <a href="/pay">&larr; All payment options</a>
+            </p>
+            <h1 class="logo max-w-md mx-auto">
+                <PhotographyLogo
+                    logo="horizontal"
+                    alt="Ben Soyka Photography"
+                    class="h-full w-full object-cover"
+                />
+            </h1>
+            <PhotographyBar class="mx-auto mt-4 mb-6" />
             <p>
                 For photography-related payments, please reach out to me
                 directly. I'll provide an invoice link where you can pay using
-                any major credit or debit card, Apple Pay, Google Pay, or a bank
+                any major credit or debit card, Apple&nbsp;Pay, Google&nbsp;Pay, or a bank
                 transfer.
             </p>
-            <p class="text-sm text-gray-600">
+            <p class="text-sm text-muted">
                 I send invoices via Pixieset, and Stripe handles the payment
                 processing.
             </p>
-
-            <p>
-                <a href="/pay"
-                    >&leftarrow; Not trying to pay for photography services? Go
-                    back.</a
-                >
-            </p>
         </BentoCard>
 
-        <LegalCard colSpan="md:col-span-2" />
+        <LegalCard short colSpan="md:col-span-2" />
     </div>
 </Layout>
-<CardAnimation client:load />
+
+<style>
+    /* Trim the empty space above and below the logo */
+    .logo {
+        aspect-ratio: 1920 / 400;
+    }
+</style>

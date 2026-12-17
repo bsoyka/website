@@ -1,0 +1,496 @@
+---
+// What I'm up to outside of work, shuffled and scrolling by as one long loop. To
+// add something, add a line to the list below. The live numbers and titles come
+// from Statistician. See src/pages/index.astro for what belongs here.
+import Icon from "../Icon.astro";
+import Stat from "../Stat.astro";
+
+// The second copy fills the card while the first one scrolls away. Only the first
+// is real to screen readers.
+const copies = [0, 1];
+---
+
+<section
+    id="off-the-clock"
+    class="bg-cool rounded-lg col-span-2 md:col-span-4 px-6 py-5 flex flex-wrap items-center gap-x-2 md:gap-x-6 gap-y-3"
+    aria-labelledby="off-the-clock-title"
+>
+    <h2 id="off-the-clock-title" class="font-display font-bold text-3xl shrink-0">
+        Off the clock
+    </h2>
+
+    <div class="window order-last md:order-none flex-1 min-w-0 basis-full md:basis-0"
+        id="off-the-clock-list">
+        <div class="track">
+            {
+                copies.map((copy) => (
+                    <ul aria-hidden={copy > 0 ? "true" : undefined}>
+                        <li data-now="watching">
+                            <span class="screen">
+                                <Icon name="device-tv" class="size-5" />
+                                <svg class="gavel size-5" viewBox="0 0 24 24" aria-hidden="true">
+                                    <g>
+                                        <path d="M13 10l7.383 7.418c.823 .82 .823 2.148 0 2.967a2.11 2.11 0 0 1 -2.976 0l-7.407 -7.385 M6 9l4 4 M13 10l-4 -4 M6.793 15.793l-3.586 -3.586a1 1 0 0 1 0 -1.414l2.293 -2.293l.5 .5l3 -3l-.5 -.5l2.293 -2.293a1 1 0 0 1 1.414 0l3.586 3.586a1 1 0 0 1 0 1.414l-2.293 2.293l-.5 -.5l-3 3l.5 .5l-2.293 2.293a1 1 0 0 1 -1.414 0" />
+                                    </g>
+                                    <path d="M3 21h7" />
+                                </svg>
+                            </span>
+                            <span>
+                                Watching <cite><Stat path="now.watching" fallback="The Lincoln Lawyer" /></cite>
+                            </span>
+                        </li>
+                        <li data-now="reading" hidden>
+                            <Icon name="book" class="size-5" />
+                            <span>
+                                Reading <cite><Stat path="now.reading" fallback="" /></cite>
+                            </span>
+                        </li>
+                        <li>
+                            <Icon name="mountain" class="size-5" />
+                            <span>Climbing</span>
+                        </li>
+                        <li>
+                            <Icon name="map-pin" class="size-5" />
+                            <span>Finding and hiding geocaches</span>
+                        </li>
+                        <li class="gophers">
+                            <Icon name="ball-american-football" class="size-5" />
+                            <span>Cheering on the Gophers</span>
+                        </li>
+                        <li>
+                            <Icon name="run" class="size-5" />
+                            <span>
+                                Running (<Stat path="fitness.strava.run_miles_total" fallback="89" /> miles so far)
+                            </span>
+                        </li>
+                        <li>
+                            <Icon name="stopwatch" class="size-5" />
+                            <span>Chasing a faster 5K (25:09 so far)</span>
+                        </li>
+                        <li>
+                            <Icon name="rocket" class="size-5" />
+                            <span>Flying high-power rockets</span>
+                        </li>
+                        <li class="cube">
+                            <Icon name="cube" class="size-5" />
+                            <span>
+                                Solving Rubik's cubes (<Stat path="cubing.cube3x3.solve_count_total" fallback="322" /> times so far)
+                            </span>
+                        </li>
+                        <li>
+                            <Icon name="robot" class="size-5" />
+                            <span>Maintaining a Wikipedia bot</span>
+                        </li>
+                        <li>
+                            <Icon name="antenna" class="size-5" />
+                            <span>Talking on ham radio</span>
+                        </li>
+                    </ul>
+                ))
+            }
+        </div>
+    </div>
+
+    {/* Runs before the strip is first drawn, so the order doesn't visibly change */}
+    <script is:inline>
+        (() => {
+            const lists = document.querySelectorAll("#off-the-clock ul");
+            const order = [...lists[0].children].map((_, index) => index);
+            for (let i = order.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [order[i], order[j]] = [order[j], order[i]];
+            }
+            // Both copies need the same order for the loop to be seamless
+            lists.forEach((list) => {
+                const items = [...list.children];
+                list.append(...order.map((index) => items[index]));
+            });
+        })();
+    </script>
+
+    <div class="controls flex items-center gap-1 md:gap-2 shrink-0 ml-auto" hidden>
+        <button type="button" class="pause btn-icon w-9! h-9! md:w-11! md:h-11!" aria-label="Pause scrolling">
+            <svg viewBox="0 0 24 24" aria-hidden="true" data-icon="pause"
+                ><path d="M8 5v14"></path><path d="M16 5v14"></path></svg
+            >
+            <svg viewBox="0 0 24 24" aria-hidden="true" data-icon="play"
+                ><path d="M7 4v16l13 -8z"></path></svg
+            >
+        </button>
+        {/* Just the arrow on phones, where there isn't room for the words */}
+        <button
+            type="button"
+            class="toggle btn-icon w-9! h-9! md:h-11! md:w-auto! md:px-4 md:gap-1.5 font-medium"
+            aria-expanded="false"
+            aria-controls="off-the-clock-list"
+        >
+            <span class="sr-only md:not-sr-only">Show all</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"
+                ><path d="M6 9l6 6l6 -6"></path></svg
+            >
+        </button>
+    </div>
+</section>
+
+<script>
+    import { playOnHover } from "../../lib/play-once";
+
+    // Easter eggs: a gavel, only while I'm watching a courtroom show, and a
+    // cube that turns
+    playOnHover('#off-the-clock [data-now="watching"]', (item) =>
+        item.querySelector("cite")!.textContent!.includes("Lincoln Lawyer"),
+    );
+    playOnHover("#off-the-clock .cube");
+
+    const card = document.querySelector<HTMLElement>("#off-the-clock")!;
+    const strip = card.querySelector<HTMLElement>(".window")!;
+    const track = card.querySelector<HTMLElement>(".track")!;
+    const list = track.querySelector("ul")!;
+    const pause = card.querySelector<HTMLElement>(".pause")!;
+    const toggle = card.querySelector<HTMLElement>(".toggle")!;
+
+    card.querySelector<HTMLElement>(".controls")!.hidden = false;
+
+    pause.addEventListener("click", () => {
+        const paused = card.toggleAttribute("data-paused");
+        pause.setAttribute(
+            "aria-label",
+            paused ? "Start scrolling" : "Pause scrolling",
+        );
+    });
+
+    // The strip is a CSS animation, so moving it by hand means moving the
+    // animation's clock, which loops in both directions. There's no animation
+    // when the list is open, and then none of this does anything.
+    const animation = () => track.getAnimations()[0];
+
+    const move = (pixels: number) => {
+        const current = animation();
+        if (!current) return;
+        const duration = Number(current.effect!.getComputedTiming().duration);
+        const time =
+            Number(current.currentTime) +
+            (pixels / list.offsetWidth) * duration;
+        current.currentTime = ((time % duration) + duration) % duration;
+    };
+
+    let position = 0;
+    toggle.addEventListener("click", () => {
+        cancelAnimationFrame(glide);
+        position = Number(animation()?.currentTime ?? position);
+        const open = card.toggleAttribute("data-open");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.querySelector("span")!.textContent = open
+            ? "Show less"
+            : "Show all";
+        // Pick up where the strip left off
+        const current = animation();
+        if (current) current.currentTime = position;
+    });
+
+    // Drag or swipe, with a short glide after letting go
+    let glide = 0;
+    let lastX = 0;
+    let lastTime = 0;
+    let speed = 0;
+
+    strip.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || !animation()) return;
+        cancelAnimationFrame(glide);
+        strip.setPointerCapture(event.pointerId);
+        card.toggleAttribute("data-dragging", true);
+        lastX = event.clientX;
+        lastTime = event.timeStamp;
+        speed = 0;
+    });
+
+    strip.addEventListener("pointermove", (event) => {
+        if (!card.hasAttribute("data-dragging")) return;
+        const distance = lastX - event.clientX;
+        const elapsed = Math.max(event.timeStamp - lastTime, 1);
+        move(distance);
+        speed = speed * 0.6 + (distance / elapsed) * 0.4;
+        lastX = event.clientX;
+        lastTime = event.timeStamp;
+    });
+
+    const release = (event: PointerEvent) => {
+        if (!card.hasAttribute("data-dragging")) return;
+        card.removeAttribute("data-dragging");
+        // Holding still before letting go means stop here
+        if (event.timeStamp - lastTime > 80) return;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // Keep a hard flick from flying past everything
+        speed = Math.max(-1.5, Math.min(1.5, speed));
+        let previous = performance.now();
+        const step = (now: number) => {
+            const elapsed = Math.max(now - previous, 0);
+            previous = now;
+            move(speed * elapsed);
+            speed *= Math.exp(-elapsed / 300);
+            if (Math.abs(speed) > 0.02) glide = requestAnimationFrame(step);
+        };
+        glide = requestAnimationFrame(step);
+    };
+    strip.addEventListener("pointerup", release);
+    strip.addEventListener("pointercancel", release);
+
+    // Sideways scrolling on a trackpad
+    strip.addEventListener(
+        "wheel",
+        (event) => {
+            if (!animation()) return;
+            if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+            event.preventDefault();
+            cancelAnimationFrame(glide);
+            move(event.deltaX);
+        },
+        { passive: false },
+    );
+</script>
+
+<style>
+    .window {
+        overflow: hidden;
+        mask-image: linear-gradient(
+            to right,
+            transparent,
+            #000 2rem calc(100% - 2rem),
+            transparent
+        );
+        cursor: grab;
+        touch-action: pan-y;
+        user-select: none;
+    }
+
+    [data-dragging] .window {
+        cursor: grabbing;
+    }
+
+    .track {
+        display: flex;
+        width: max-content;
+        animation: scroll 80s linear infinite;
+    }
+
+    /* Moves by exactly one copy, so the loop has no visible seam */
+    @keyframes scroll {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    [data-paused] .track,
+    [data-dragging] .track {
+        animation-play-state: paused;
+    }
+
+    /* Touchscreens can leave things hovered after a tap */
+    @media (hover: hover) {
+        .window:hover .track {
+            animation-play-state: paused;
+        }
+    }
+
+    ul {
+        display: flex;
+        gap: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        background-color: var(--card);
+        white-space: nowrap;
+    }
+
+    li[hidden] {
+        display: none;
+    }
+
+    li :global(svg) {
+        flex-shrink: 0;
+        color: var(--link);
+    }
+
+    /* Maroon, or gold where maroon is too dark to see */
+    .gophers :global(svg) {
+        color: #7a0019;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .gophers :global(svg) {
+            color: #ffcc33;
+        }
+    }
+
+    .screen {
+        display: grid;
+    }
+
+    .screen > :global(svg) {
+        grid-area: 1 / 1;
+    }
+
+    .gavel {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0;
+    }
+
+    .gavel g {
+        transform-origin: 20px 20px;
+    }
+
+    [data-playing] .screen > :global(svg:first-child) {
+        animation: swap-out 1.6s ease-in-out;
+    }
+
+    [data-playing] .gavel {
+        animation: swap-in 1.6s ease-in-out;
+    }
+
+    [data-playing] .gavel g {
+        animation: tap 1.6s ease-in-out;
+    }
+
+    @keyframes swap-out {
+        12%,
+        88% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes swap-in {
+        12%,
+        88% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes tap {
+        40% {
+            transform: rotate(22deg);
+            animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+        }
+        52% {
+            transform: rotate(-11deg);
+        }
+        60% {
+            transform: rotate(-4deg);
+        }
+        68%,
+        80% {
+            transform: rotate(-11deg);
+        }
+    }
+
+    /* The icon looks the same every third of a turn, so it can stop on any */
+    .cube[data-playing] > :global(svg) {
+        animation: twist 1.2s cubic-bezier(0.5, 0, 0.2, 1);
+    }
+
+    @keyframes twist {
+        0% {
+            transform: none;
+            animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+        }
+        33% {
+            transform: rotate(120deg);
+            animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+        }
+        66% {
+            transform: rotate(0deg);
+            animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+        }
+        100% {
+            transform: rotate(-240deg);
+        }
+    }
+
+    .controls[hidden] {
+        display: none;
+    }
+
+    /* The usual hover color is the same as this card */
+    button:hover {
+        background-color: var(--page);
+    }
+
+    button svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    [data-paused] [data-icon="pause"],
+    section:not([data-paused]) [data-icon="play"] {
+        display: none;
+    }
+
+    .toggle svg {
+        transition: transform 0.2s ease;
+    }
+
+    [data-open] .toggle svg {
+        transform: rotate(180deg);
+    }
+
+    /* Open, the list wraps onto its own lines under the title */
+    [data-open] .window {
+        order: 1;
+        flex-basis: 100%;
+        mask-image: none;
+        cursor: auto;
+        touch-action: auto;
+        user-select: auto;
+    }
+
+    [data-open] .track {
+        width: auto;
+        animation: none;
+    }
+
+    [data-open] ul {
+        flex-wrap: wrap;
+        padding-right: 0;
+    }
+
+    [data-open] li {
+        white-space: normal;
+        /* Keeps the corners round if an item needs two lines */
+        border-radius: 1.25rem;
+    }
+
+    [data-open] ul[aria-hidden],
+    [data-open] .pause {
+        display: none;
+    }
+
+    /* Without motion, the strip only moves when it's dragged or scrolled */
+    @media (prefers-reduced-motion: reduce) {
+        .track {
+            animation-play-state: paused;
+        }
+
+        .pause {
+            display: none;
+        }
+
+        .toggle svg {
+            transition: none;
+        }
+    }
+</style>

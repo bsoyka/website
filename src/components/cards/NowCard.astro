@@ -1,41 +1,185 @@
 ---
 import BentoCard from "../BentoCard.astro";
+import Icon from "../Icon.astro";
 
 const roles = [
     {
+        icon: "code",
         role: "Software engineer intern",
-        org: "Thomson Reuters",
+        org: "Thomson\u00a0Reuters",
+        link: "https://www.thomsonreuters.com/",
     },
     {
+        icon: "rocket",
         role: "Project lead for the 2027 International Rocket Engineering Competition",
         org: "UMN Rocket Team",
         link: "https://rkt.aem.umn.edu/",
     },
     {
-        role: "Co-director of CSE Week 2027",
+        icon: "confetti",
+        role: "Co-director of CSE Week\u00a02027",
         org: "Science and Engineering Student Board",
         link: "https://sesb.umn.edu/",
     },
     {
+        icon: "pig-money",
         role: "Treasurer and founding officer",
         org: "Verticality Casual Climbing",
         link: "https://gopherlink.umn.edu/4984/home/",
     },
-];
+] as const;
 ---
 
-<BentoCard title="Right now" rowSpan="lg:row-span-2">
-    <ul class="mt-3">
+<BentoCard title="Right now" tone="cool" colSpan="col-span-2 md:col-span-4 lg:col-span-1">
+    <ul class="now mt-3 grid gap-x-6 gap-y-3.5 md:grid-cols-2 lg:grid-cols-1">
         {
-            roles.map(({ role, org, link }) => (
-                <li>
-                    <span class="block font-medium leading-snug">{role}</span>
-                    <span class="text-sm text-gray-600">
-                        {link ? <a href={link}>{org}</a> : org}
+            roles.map(({ icon, role, org, link }) => (
+                <li class:list={["flex gap-3", icon === "rocket" && "launch"]}>
+                    <span class="flex items-center justify-center shrink-0 size-9 rounded-full bg-card color-link">
+                        {icon === "rocket" ? (
+                            <span class="ship">
+                                <svg class="parachute" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 12a9 9 0 0 1 18 0z" />
+                                    <path d="M3 12l9 11l9 -11 M12 12v11" />
+                                </svg>
+                                <Icon name={icon} class="size-5" />
+                            </span>
+                        ) : (
+                            <Icon name={icon} class="size-5" />
+                        )}
+                    </span>
+                    <span>
+                        <span class="block font-medium leading-snug">{role}</span>
+                        <a href={link} class="text-sm">{org}</a>
                     </span>
                 </li>
             ))
         }
     </ul>
-    <p class="text-sm text-gray-500 mt-4">Updated December 2026</p>
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-5">
+        <a
+            class="btn-primary-outline"
+            href="https://assets.bensoyka.com/doc/cv.pdf">View CV</a
+        >
+        <p class="text-sm text-muted">Updated December&nbsp;2026</p>
+    </div>
 </BentoCard>
+
+<script>
+    import { playOnHover } from "../../lib/play-once";
+
+    playOnHover(".launch");
+</script>
+
+<style>
+    .now li {
+        margin-top: 0;
+    }
+
+    /* Easter egg: the rocket launches, then comes back under a parachute */
+    .ship {
+        position: relative;
+        z-index: 1;
+    }
+
+    .parachute {
+        position: absolute;
+        bottom: 85%;
+        left: 50%;
+        width: 1.25rem;
+        margin-left: -0.625rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linejoin: round;
+        opacity: 0;
+    }
+
+    .parachute path:first-child {
+        fill: var(--accent);
+    }
+
+    .launch[data-playing] .ship {
+        animation: fly 4.5s linear;
+    }
+
+    .launch[data-playing] .ship > :global(svg:last-child) {
+        animation: point-up 4.5s ease-in-out;
+    }
+
+    .launch[data-playing] .parachute {
+        animation: parachute 4.5s linear;
+    }
+
+    @keyframes fly {
+        0%,
+        8% {
+            transform: none;
+        }
+        10%,
+        14%,
+        18% {
+            transform: translateX(-0.75px);
+        }
+        12%,
+        16% {
+            transform: translateX(0.75px);
+        }
+        20% {
+            transform: none;
+            opacity: 1;
+            animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+        }
+        32% {
+            opacity: 1;
+        }
+        38% {
+            transform: translateY(-2.75rem);
+            opacity: 0;
+        }
+        42% {
+            transform: translateY(-2.25rem) rotate(-8deg);
+            opacity: 0;
+            animation-timing-function: ease-in-out;
+        }
+        55% {
+            transform: translateY(-1.6rem) rotate(8deg);
+            opacity: 1;
+            animation-timing-function: ease-in-out;
+        }
+        70% {
+            transform: translateY(-0.8rem) rotate(-6deg);
+            animation-timing-function: ease-in-out;
+        }
+        85%,
+        100% {
+            transform: none;
+        }
+    }
+
+    /* The icon flies up and to the right on its own */
+    @keyframes point-up {
+        8%,
+        88% {
+            transform: rotate(-45deg);
+        }
+    }
+
+    @keyframes parachute {
+        0%,
+        41% {
+            opacity: 0;
+            transform: none;
+        }
+        50%,
+        84% {
+            opacity: 1;
+            transform: none;
+        }
+        92%,
+        100% {
+            opacity: 0;
+            transform: translateY(0.4rem) scaleY(0.4);
+        }
+    }
+</style>

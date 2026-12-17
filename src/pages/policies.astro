@@ -1,0 +1,62 @@
+---
+import { getEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import BentoCard from "../components/BentoCard.astro";
+import IconLink from "../components/IconLink.astro";
+import LegalCard from "../components/cards/LegalCard.astro";
+import { policies, type PolicyId } from "../lib/policies";
+
+const items = await Promise.all(
+    (Object.keys(policies) as PolicyId[]).map(async (id) => ({
+        ...policies[id],
+        title: (await getEntry("policies", id))!.data.title,
+    })),
+);
+---
+
+<Layout
+    title="Policies"
+    description="Ben Soyka's privacy policy, security policy, and code of conduct."
+>
+    <div class="max-w-2xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4">
+        <SiteHeader />
+
+        <main>
+            <BentoCard>
+                <h1 class="heading text-4xl md:text-5xl">Policies</h1>
+                <p>
+                    How I handle your information, security reports, and
+                    conduct in my&nbsp;projects.
+                </p>
+                <ul class="-mx-3 mt-4">
+                    {
+                        items.map(({ icon, title, summary, slug }) => (
+                            <li class="m-0!">
+                                <IconLink
+                                    icon={icon}
+                                    label={title}
+                                    detail={summary}
+                                    link={`/${slug}`}
+                                />
+                            </li>
+                        ))
+                    }
+                </ul>
+                <p class="mt-4 text-sm text-muted">
+                    You're welcome to reuse these under <a
+                        rel="license"
+                        href="https://creativecommons.org/licenses/by-sa/4.0/"
+                        >CC BY-SA 4.0</a
+                    >. Every past version is <a
+                        href="https://github.com/bsoyka/policy">on GitHub</a
+                    >.
+                </p>
+            </BentoCard>
+        </main>
+
+        <footer>
+            <LegalCard inline />
+        </footer>
+    </div>
+</Layout>

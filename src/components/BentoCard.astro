@@ -1,31 +1,40 @@
 ---
+const tones = {
+    plain: "bg-card",
+    cool: "bg-cool",
+    warm: "bg-warm",
+};
+
 interface Props {
     title?: string;
     colSpan?: string;
     rowSpan?: string;
     classes?: string;
+    tone?: keyof typeof tones;
+    // Let the content reach the edges of the card
+    flush?: boolean;
 }
 
-const { title, colSpan, rowSpan, classes } = Astro.props;
+const {
+    title,
+    colSpan,
+    rowSpan,
+    classes,
+    tone = "plain",
+    flush = false,
+} = Astro.props;
 ---
 
 <div
     class:list={[
-        "max-w p-6 bg-white border border-gray-200 rounded-lg shadow-sm",
+        "max-w rounded-lg",
+        flush ? "overflow-hidden" : "p-6",
+        tones[tone],
         colSpan || "col-span-1",
         rowSpan || "row-span-1",
         classes,
     ]}
 >
-    {title && <h2 class="text-2xl font-bold">{title}</h2>}
+    {title && <h2 class="heading text-3xl">{title}</h2>}
     <slot />
 </div>
-
-<style>
-    h2 {
-        width: 100%;
-        border-bottom: #51b0bd solid 0.065em;
-        padding-bottom: 0.2em;
-        margin-bottom: 0.2em;
-    }
-</style>

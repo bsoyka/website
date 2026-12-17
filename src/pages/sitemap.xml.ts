@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { policies } from "../lib/policies";
 
-// Built from the files in this folder plus the notes collection, so new pages
-// and notes are included automatically.
+// Built from the files in this folder plus the notes and policies, so new
+// ones are included automatically.
 const pages = Object.keys(import.meta.glob("./**/*.astro"));
 
 export const GET: APIRoute = async () => {
@@ -17,6 +18,7 @@ export const GET: APIRoute = async () => {
     )
     .filter((path) => !/^\/(404|500)$/.test(path) && !path.includes("["))
     .concat(notes.map((note) => `/notes/${note.id}`))
+    .concat(Object.values(policies).map(({ slug }) => `/${slug}`))
     .sort();
 
   const urls = paths.map(
