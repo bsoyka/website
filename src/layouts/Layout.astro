@@ -59,6 +59,15 @@ const canonical = new URL(path, "https://bensoyka.com");
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="icon" href="/logo.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {/* A blueprint of the logo, to tell local tabs apart from the live site */}
+        <script is:inline>
+            if (["localhost", "127.0.0.1"].includes(location.hostname)) {
+                for (const icon of document.querySelectorAll('link[rel="icon"]')) {
+                    icon.type = "image/svg+xml";
+                    icon.href = "/logo-blueprint.svg";
+                }
+            }
+        </script>
 
         <title>{pageTitle}</title>
         {description && <meta name="description" content={description} />}
