@@ -3,6 +3,9 @@ import BentoCard from "../BentoCard.astro";
 import SocialLinks from "../SocialLinks.astro";
 import ApertureO from "../ApertureO.astro";
 import { Image } from "astro:assets";
+import { photoCredit } from "../../lib/credits";
+
+const credit = await photoCredit("casual");
 ---
 
 <BentoCard colSpan="col-span-2 md:col-span-4 lg:col-span-3" classes="text-lg" flush>
@@ -30,7 +33,7 @@ import { Image } from "astro:assets";
                 <SocialLinks />
             </div>
         </div>
-        <div class="relative aspect-4/3 min-h-72 md:aspect-auto md:min-h-0 md:w-64 lg:w-80 xl:w-96 shrink-0">
+        <div class="group relative aspect-4/3 min-h-72 md:aspect-auto md:min-h-0 md:w-64 lg:w-80 xl:w-96 shrink-0">
             <Image
                 src="https://assets.bensoyka.com/photo/casual.jpg?s=1024"
                 alt="Profile photo of Ben Soyka"
@@ -38,6 +41,13 @@ import { Image } from "astro:assets";
                 width="1024"
                 height="1024"
             />
+            {
+                credit && (
+                    <p class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/50 color-white text-xs opacity-55 group-hover:opacity-100 transition-opacity">
+                        Photo: {credit}
+                    </p>
+                )
+            }
         </div>
     </div>
 </BentoCard>

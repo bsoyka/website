@@ -1,19 +1,19 @@
 ---
 import BentoCard from "../BentoCard.astro";
-import { getLatestPosts } from "../../lib/medium";
+import { getLatestWriting } from "../../lib/writing";
 
-const posts = await getLatestPosts(3);
+const writing = await getLatestWriting(4);
 ---
 
 <BentoCard title="Writing" colSpan="col-span-2">
     <ul class="mt-3">
         {
-            posts.map(({ title, date, link }) => (
+            writing.map(({ title, link, source, date }) => (
                 <li>
                     <a href={link} class="font-medium leading-snug">
                         {title}
                     </a>
-                    <span class="block text-sm text-muted">{date}</span>
+                    <span class="block text-sm text-muted">{source} &middot; {date}</span>
                 </li>
             ))
         }

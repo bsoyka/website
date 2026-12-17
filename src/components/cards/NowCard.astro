@@ -34,7 +34,7 @@ const roles = [
     <ul class="now mt-3 grid gap-x-6 gap-y-3.5 md:grid-cols-2 lg:grid-cols-1">
         {
             roles.map(({ icon, role, org, link }) => (
-                <li class:list={["flex gap-3", icon === "rocket" && "launch"]}>
+                <li class:list={["flex gap-3", `play-${icon}`]}>
                     <span class="flex items-center justify-center shrink-0 size-9 rounded-full bg-card color-link">
                         {icon === "rocket" ? (
                             <span class="ship">
@@ -45,7 +45,7 @@ const roles = [
                                 <Icon name={icon} class="size-5" />
                             </span>
                         ) : (
-                            <Icon name={icon} class="size-5" />
+                            <Icon name={icon} class="size-5" split />
                         )}
                     </span>
                     <span>
@@ -68,7 +68,7 @@ const roles = [
 <script>
     import { playOnHover } from "../../lib/play-once";
 
-    playOnHover(".launch");
+    playOnHover(".now li");
 </script>
 
 <style>
@@ -76,7 +76,147 @@ const roles = [
         margin-top: 0;
     }
 
-    /* Easter egg: the rocket launches, then comes back under a parachute */
+    /* Easter eggs: each icon does something when its role is hovered over. Parts of
+       an icon are numbered by the order they're in in Icon.astro. */
+    .now :global(svg) {
+        overflow: visible;
+    }
+
+    /* The brackets open up and the slash blinks like a cursor */
+    .play-code[data-playing] :global(path:nth-child(1)) {
+        animation: bracket 1.5s ease-in-out;
+        --by: -2.5px;
+    }
+
+    .play-code[data-playing] :global(path:nth-child(2)) {
+        animation: bracket 1.5s ease-in-out;
+        --by: 2.5px;
+    }
+
+    .play-code[data-playing] :global(path:nth-child(3)) {
+        animation: blink 1.5s linear;
+    }
+
+    @keyframes bracket {
+        20%,
+        80% {
+            transform: translateX(var(--by));
+        }
+    }
+
+    @keyframes blink {
+        0%,
+        24%,
+        42%,
+        60%,
+        78%,
+        100% {
+            opacity: 1;
+        }
+        25%,
+        41%,
+        61%,
+        77% {
+            opacity: 0;
+        }
+    }
+
+    /* The popper kicks back and the confetti bursts out */
+    .play-confetti[data-playing] :global(path) {
+        animation: burst 1.4s cubic-bezier(0.15, 0.8, 0.3, 1);
+        transform-origin: 11px 13px;
+    }
+
+    .play-confetti[data-playing] :global(path:nth-child(3n)) {
+        stroke: var(--accent);
+    }
+
+    .play-confetti[data-playing] :global(path:nth-child(3n + 1)) {
+        stroke: #e0702c;
+    }
+
+    .play-confetti[data-playing] :global(path:last-child) {
+        animation: kick 1.4s ease-out;
+        transform-origin: 3px 21px;
+        stroke: currentColor;
+    }
+
+    @keyframes burst {
+        0%,
+        14% {
+            transform: scale(0);
+            opacity: 0;
+        }
+        15% {
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.45) rotate(12deg);
+        }
+        100% {
+            transform: none;
+        }
+    }
+
+    @keyframes kick {
+        12% {
+            transform: scale(0.8);
+        }
+        24% {
+            transform: scale(1.12);
+        }
+        45% {
+            transform: none;
+        }
+    }
+
+    /* The coin flips up and lands in the pig, which gives a happy little hop */
+    .play-pig-money[data-playing] :global(svg) {
+        animation: hop 1.6s ease-out;
+        transform-origin: 50% 90%;
+    }
+
+    .play-pig-money[data-playing] :global(path:nth-child(2)) {
+        animation: coin 1.6s linear;
+        transform-origin: 7px 8px;
+    }
+
+    @keyframes coin {
+        0% {
+            transform: none;
+            animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+        }
+        28% {
+            transform: translateY(-8px) scaleX(-1);
+            animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+        }
+        52%,
+        100% {
+            transform: translateY(0) scaleX(1);
+        }
+    }
+
+    @keyframes hop {
+        0%,
+        50% {
+            transform: none;
+        }
+        57% {
+            transform: scale(1.1, 0.86);
+        }
+        70% {
+            transform: translateY(-3px) rotate(-6deg);
+        }
+        82% {
+            transform: scale(1.05, 0.94);
+        }
+        92%,
+        100% {
+            transform: none;
+        }
+    }
+
+    /* The rocket launches, then comes back under a parachute */
     .ship {
         position: relative;
         z-index: 1;
@@ -99,15 +239,15 @@ const roles = [
         fill: var(--accent);
     }
 
-    .launch[data-playing] .ship {
+    .play-rocket[data-playing] .ship {
         animation: fly 4.5s linear;
     }
 
-    .launch[data-playing] .ship > :global(svg:last-child) {
+    .play-rocket[data-playing] .ship > :global(svg:last-child) {
         animation: point-up 4.5s ease-in-out;
     }
 
-    .launch[data-playing] .parachute {
+    .play-rocket[data-playing] .parachute {
         animation: parachute 4.5s linear;
     }
 

@@ -36,9 +36,11 @@ export type IconName = keyof typeof icons;
 interface Props {
     name: IconName;
     class?: string;
+    // Draw each stroke as its own path, so they can be animated separately
+    split?: boolean;
 }
 
-const { name, class: className = "size-6" } = Astro.props;
+const { name, class: className = "size-6", split = false } = Astro.props;
 ---
 
 <svg
@@ -51,5 +53,9 @@ const { name, class: className = "size-6" } = Astro.props;
     stroke-linejoin="round"
     aria-hidden="true"
 >
-    <path d={icons[name]}></path>
+    {
+        (split ? icons[name].split(/ (?=M)/) : [icons[name]]).map((path) => (
+            <path d={path} />
+        ))
+    }
 </svg>

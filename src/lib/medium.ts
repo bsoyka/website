@@ -3,7 +3,7 @@ const FEED_URL = "https://medium.com/feed/@bsoyka";
 export interface Post {
   title: string;
   link: string;
-  date: string;
+  published: Date;
 }
 
 // Shown if the feed can't be reached, so a Medium outage never breaks a build.
@@ -11,17 +11,17 @@ const FALLBACK_POSTS: Post[] = [
   {
     title: "Building a Backup System for the Worst Day Possible",
     link: "https://bsoyka.medium.com/building-a-backup-system-for-the-worst-day-possible-8a62a847d239",
-    date: "July 2026",
+    published: new Date("2026-07-15"),
   },
   {
     title: "You Don’t Need To Wait for Digital Spring Cleaning",
     link: "https://medium.com/emporium/you-dont-need-to-wait-for-digital-spring-cleaning-b8c60124af64",
-    date: "January 2026",
+    published: new Date("2026-01-15"),
   },
   {
     title: "How This Tiny Company Is Taking Over the Python Ecosystem",
     link: "https://python.plainenglish.io/how-this-tiny-company-is-taking-over-the-python-ecosystem-b063f0383ba5",
-    date: "January 2026",
+    published: new Date("2026-01-15"),
   },
 ];
 
@@ -65,11 +65,7 @@ export async function getLatestPosts(count: number): Promise<Post[]> {
       return {
         title: readTag(item, "title"),
         link: link.href,
-        date: new Date(readTag(item, "pubDate")).toLocaleDateString("en-US", {
-          month: "long",
-          year: "numeric",
-          timeZone: "America/Chicago",
-        }),
+        published: new Date(readTag(item, "pubDate")),
       };
     });
   } catch (error) {
