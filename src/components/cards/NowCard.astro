@@ -17,7 +17,7 @@ const roles = [
     },
     {
         icon: "confetti",
-        role: "Co-director of CSE Week\u00a02027",
+        role: "Co-director of CSE\u00a0Week\u00a02027",
         org: "Science and Engineering Student Board",
         link: "https://sesb.umn.edu/",
     },
@@ -34,8 +34,8 @@ const roles = [
     <ul class="now mt-3 grid gap-x-6 gap-y-3.5 md:grid-cols-2 lg:grid-cols-1">
         {
             roles.map(({ icon, role, org, link }) => (
-                <li class:list={["flex gap-3", `play-${icon}`]}>
-                    <span class="flex items-center justify-center shrink-0 size-9 rounded-full bg-card color-link">
+                <li class="flex gap-3">
+                    <span class:list={["icon flex items-center justify-center shrink-0 size-9 rounded-full bg-card color-link", `play-${icon}`]}>
                         {icon === "rocket" ? (
                             <span class="ship">
                                 <svg class="parachute" viewBox="0 0 24 24" aria-hidden="true">
@@ -68,7 +68,7 @@ const roles = [
 <script>
     import { playOnHover } from "../../lib/play-once";
 
-    playOnHover(".now li");
+    playOnHover(".now .icon");
 </script>
 
 <style>
@@ -76,7 +76,7 @@ const roles = [
         margin-top: 0;
     }
 
-    /* Easter eggs: each icon does something when its role is hovered over. Parts of
+    /* Easter eggs: each icon does something when hovered over. Parts of
        an icon are numbered by the order they're in in Icon.astro. */
     .now :global(svg) {
         overflow: visible;
