@@ -1,7 +1,7 @@
 ---
 import PostHog from "../components/PostHog.astro";
 import { photoVersion } from "../lib/preview";
-import { roles } from "../lib/brand";
+import { fontUrl, roles } from "../lib/brand";
 
 interface Props {
     title?: string;
@@ -21,6 +21,15 @@ const {
         alt: "Ben Soyka: computer science, photography, and plenty of side quests",
     },
 } = Astro.props;
+
+// Every page uses these right away, so they start loading before the styles ask
+// for them. Otherwise, text would flash in another font on a first visit.
+const preloadedFonts = [
+    fontUrl("display", 700),
+    fontUrl("sans", 400),
+    fontUrl("sans", 500),
+    fontUrl("sans", 600),
+];
 
 const siteTitle = "Ben Soyka";
 const pageTitle = title ? `${title} — ${siteTitle}` : siteTitle;
@@ -55,6 +64,18 @@ const canonical = new URL(path, "https://bensoyka.com");
             content={roles.page.dark}
             media="(prefers-color-scheme: dark)"
         />
+
+        {
+            preloadedFonts.map((href) => (
+                <link
+                    rel="preload"
+                    href={href}
+                    as="font"
+                    type="font/woff2"
+                    crossorigin
+                />
+            ))
+        }
 
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
         <link rel="icon" href="/logo.svg" type="image/svg+xml" />
@@ -170,6 +191,13 @@ const canonical = new URL(path, "https://bensoyka.com");
     }
 
     @media (prefers-reduced-motion: no-preference) {
+        // On refresh, some browsers find their place again by looking for the same
+        // card. Cards are lower while they slide in, so without this the page would
+        // end up a little further down every time.
+        [data-animate-cards] {
+            overflow-anchor: none;
+        }
+
         [data-animate-cards] > * {
             animation: card-in 0.5s ease-out backwards;
 

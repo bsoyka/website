@@ -1,22 +1,13 @@
-import { defineConfig, presetWebFonts, presetWind4 } from "unocss";
-import { colors, cssVariables, fonts, roles } from "./src/lib/brand";
+import { defineConfig, presetWind4 } from "unocss";
+import { colors, cssVariables, fontFaces, roles } from "./src/lib/brand";
 
 export default defineConfig({
-  presets: [
-    presetWind4(),
-    presetWebFonts({
-      provider: "bunny", // Privacy-friendly Google Fonts alternative
-      fonts: {
-        sans: { name: fonts.sans.name, weights: [...fonts.sans.weights] },
-        display: {
-          name: fonts.display.name,
-          weights: [...fonts.display.weights],
-        },
-      },
-    }),
+  presets: [presetWind4()],
+  preflights: [
+    { getCSS: () => fontFaces },
+    // For use in <style> blocks, such as var(--link)
+    { getCSS: () => cssVariables },
   ],
-  // For use in <style> blocks, such as var(--link)
-  preflights: [{ getCSS: () => cssVariables }],
   theme: {
     colors: {
       ...Object.fromEntries(
