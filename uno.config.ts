@@ -1,5 +1,5 @@
 import { defineConfig, presetWind4 } from "unocss";
-import { colors, cssVariables, fontFaces, roles } from "./src/lib/brand";
+import { colors, cssVariables, fontFaces, fontStacks, roles } from "./src/lib/brand";
 
 export default defineConfig({
   presets: [presetWind4()],
@@ -18,8 +18,9 @@ export default defineConfig({
       ),
     },
     font: {
-      sans: "IBM Plex Sans, sans-serif",
-      display: "Bricolage Grotesque, IBM Plex Sans, sans-serif",
+      sans: fontStacks.sans,
+      display: fontStacks.display,
+      mono: fontStacks.mono,
     },
   },
   shortcuts: {
