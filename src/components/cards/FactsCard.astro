@@ -1,10 +1,11 @@
 ---
-// Things nobody would guess from the rest of the page. The facts come from
-// Statistician. See src/pages/index.astro for what belongs here.
+// Things nobody would guess from the rest of the page, played as two truths and
+// a lie. The facts and lies both come from Statistician.
+// See src/pages/index.astro for what belongs here.
 import BentoCard from "../BentoCard.astro";
 import FactsCardContent from "../FactsCardContent.svelte";
 ---
 
-<BentoCard title="Fun facts" tone="warm" colSpan="col-span-2">
+<BentoCard title="Two truths and a lie" tone="warm" colSpan="col-span-2">
     <FactsCardContent client:load />
 </BentoCard>
