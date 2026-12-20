@@ -1,12 +1,15 @@
 ---
 // A number that is refreshed in the browser from the Statistician API.
-// `fallback` is what shows before the fetch finishes, or if it fails.
+// `fallback` is what shows before the fetch finishes, or if it fails, so write
+// it the way the live number will look. `format="seconds"` shows a time stored
+// in milliseconds as seconds, cut to hundredths the way cubing times are.
 interface Props {
     path: string;
     fallback: string;
+    format?: "seconds";
 }
 
-const { path, fallback } = Astro.props;
+const { path, fallback, format } = Astro.props;
 ---
 
-<span data-stat={path}>{fallback}</span>
+<span data-stat={path} data-format={format}>{fallback}</span>

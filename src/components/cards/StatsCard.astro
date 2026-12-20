@@ -1,6 +1,6 @@
 ---
-// The difference I've made, as a few big numbers that rotate. See
-// src/pages/index.astro for what belongs here.
+// Me by the numbers: a few big ones that rotate, some serious and some just
+// fun. See src/pages/index.astro for what belongs here.
 import Stat from "../Stat.astro";
 ---
 
@@ -46,26 +46,32 @@ import Stat from "../Stat.astro";
             <h2>
                 <strong class="font-display"
                     ><Stat
-                        path="volunteering.fmsc.meals_total"
-                        fallback="144,288"
+                        path="geocaching.hides.found_logs_total"
+                        fallback="966"
                     /></strong
-                > meals packed
+                > finds of geocaches I've hidden
             </h2>
             <p>
-                At Feed My Starving Children sessions I've attended
+                I keep <Stat path="geocaching.hides.count_active" fallback="15" /> out
+                there for others to find right now
             </p>
         </li>
         <li>
             <h2>
                 <strong class="font-display"
-                    ><Stat path="geocaching.finds_total" fallback="354" /></strong
-                > geocaches found
+                    ><Stat
+                        path="cubing.cube3x3.pr_single_ms"
+                        fallback="40.99"
+                        format="seconds"
+                    /></strong
+                > seconds for my fastest Rubik's cube solve
             </h2>
             <p>
-                And the ones I've hidden have been found <Stat
-                    path="geocaching.hides.found_logs_total"
-                    fallback="966"
-                /> times
+                Lately I average <Stat
+                    path="cubing.cube3x3.current_ao12_ms"
+                    fallback="64.32"
+                    format="seconds"
+                /> seconds over 12 solves
             </p>
         </li>
     </ul>
@@ -181,7 +187,10 @@ import Stat from "../Stat.astro";
 
     // Count each number up the first time it comes into view
     const countUp = (element: HTMLElement) => {
-        const target = Number(element.textContent!.replace(/\D/g, ""));
+        const text = element.textContent!;
+        const target = Number(text.replace(/[^\d.]/g, ""));
+        // Keep as many decimal places as the number has, for times like 40.99
+        const decimals = text.split(".")[1]?.length ?? 0;
         const start = performance.now();
         let shown = element.textContent;
 
@@ -191,7 +200,10 @@ import Stat from "../Stat.astro";
 
             const progress = Math.min(Math.max(now - start, 0) / 1400, 1);
             const eased = 1 - (1 - progress) ** 3;
-            shown = Math.round(target * eased).toLocaleString("en-US");
+            shown = (target * eased).toLocaleString("en-US", {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals,
+            });
             element.textContent = shown;
             if (progress < 1) requestAnimationFrame(frame);
         };

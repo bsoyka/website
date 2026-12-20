@@ -16,8 +16,10 @@ import Legal from "../components/cards/LegalCard.astro";
 // - Intro: who I am in a few sentences, and how to reach me.
 // - Right now: my current roles. Update it, and its date, when they change.
 // - Photography: my photo work, including the Unsplash download count.
-// - Stats: the difference I've made, as a few big numbers. Each one needs a live
-//   stat in Statistician and a line of context.
+// - Stats: me by the numbers, mixing the serious (volunteer hours) with the fun
+//   (a cube time). Each one needs a live stat in Statistician and a line of
+//   context, and none can repeat a number from another card or a fun fact.
+//   Keep it to about five, so each comes around often.
 // - Writing: my latest articles.
 // - Off the clock: what I do for fun, starting with a verb ("Climbing"). Only
 //   things I'm really doing these days, and about 10 of them, so that each comes
@@ -76,6 +78,13 @@ import Legal from "../components/cards/LegalCard.astro";
 
                     if (typeof value === "string") {
                         target.textContent = value;
+                    } else if (
+                        typeof value === "number" &&
+                        target.dataset.format === "seconds"
+                    ) {
+                        target.textContent = (
+                            Math.floor(value / 10) / 100
+                        ).toFixed(2);
                     } else if (typeof value === "number") {
                         target.textContent = value.toLocaleString("en-US", {
                             maximumFractionDigits: 0,
