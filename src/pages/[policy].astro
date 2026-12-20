@@ -129,7 +129,7 @@ const menu = (Object.keys(policies) as PolicyId[]).map((id) => ({
         overflow-wrap: break-word;
 
         :global(:is(h2, h3)) {
-            font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+            font-family: var(--font-display);
             font-weight: 700;
             line-height: 1.25;
             text-wrap: balance;

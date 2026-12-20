@@ -94,7 +94,7 @@ const draw = async (content: Node) => {
         name: fonts.display.name,
         weight: 700,
         data: await font(
-          "bricolage-grotesque/files/bricolage-grotesque-latin-700",
+          "funnel-display/files/funnel-display-latin-700",
         ),
       },
       {
