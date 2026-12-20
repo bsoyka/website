@@ -16,6 +16,12 @@ export default defineConfig({
   // Link preview images are drawn with a native module, which needs Node
   adapter: cloudflare({ prerenderEnvironment: "node" }),
 
+  // The dev server bundles dependencies ahead of time, which can't read that
+  // module's binary file and keeps the server from starting
+  vite: {
+    ssr: { optimizeDeps: { exclude: ["@resvg/resvg-js"] } },
+  },
+
   // Keep HTML whitespace rules; the Astro 7 default ("jsx") drops line breaks
   // between inline elements, which can join words together.
   compressHTML: true,
