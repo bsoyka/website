@@ -61,7 +61,7 @@ const person = {
     "https://unsplash.com/@bsoyka",
     "https://orcid.org/0000-0002-3291-0151",
     "https://gravatar.com/bsoyka",
-    "https://stackoverflow.com/users/9549259/ben-soyka",
+    "https://stackoverflow.com/users/bsoyka",
   ],
 };
 
