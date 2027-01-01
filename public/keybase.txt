@@ -4,9 +4,9 @@ https://keybase.io/bsoyka
 
 I hereby claim:
 
-  * I am an admin of https://bsoyka.me
+  * I am an admin of https://bensoyka.com
   * I am bsoyka (https://keybase.io/bsoyka) on keybase.
-  * I have a public key ASBOoz--OEiVMq4vsf4WHt4EfQczEX6oxso68fCFlDvwdgo
+  * I have a public key ASCAQeA_KtYPz4-SHCfLzNAS_png2Gk5Dh0BuWJTIdF92wo
 
 To do so, I am signing this object:
 
@@ -15,19 +15,19 @@ To do so, I am signing this object:
     "key": {
       "eldest_kid": "01204ea33fbe38489532ae2fb1fe161ede047d0733117ea8c6ca3af1f085943bf0760a",
       "host": "keybase.io",
-      "kid": "01204ea33fbe38489532ae2fb1fe161ede047d0733117ea8c6ca3af1f085943bf0760a",
+      "kid": "01208041e03f2ad60fcf8f921c27cbccd012fe99e0d869390e1d01b9625321d17ddb0a",
       "uid": "5088611ecabcdedbd3543733a8aad719",
       "username": "bsoyka"
     },
     "merkle_root": {
-      "ctime": 1594342175,
-      "hash": "8a4bc68c77470d32796a490984ae2962bbc426a7089d868bd71eb210a294ed7e6ad48aec0e6defce1e6621c3478c05a6b8ae37780aab767efdd921f124b94433",
-      "hash_meta": "c6e94a5a5794b628f0081f935a1b859883bf174cf6ac723b39c30e24c641cf88",
-      "seqno": 16925313
+      "ctime": 1798763603,
+      "hash": "89c5857ed079517f06df33e8d1977f778ad9b5896ac013990e7453f22417251e6caa8dbd0469090fb3b525fd75bd466ca61ece7f80a7bc9f3063414718118124",
+      "hash_meta": "b377a5ace634b117e6ef8ca19837a1ada9b8d81d851c052ea843d95a67392c31",
+      "seqno": 27955658
     },
     "service": {
-      "entropy": "MPbL1JjXSKBrhxsVirDShB8s",
-      "hostname": "bsoyka.me",
+      "entropy": "Gg2pac5W3txcEEYGI3PTYVBO",
+      "hostname": "bensoyka.com",
       "protocol": "https:"
     },
     "type": "web_service_binding",
@@ -35,18 +35,18 @@ To do so, I am signing this object:
   },
   "client": {
     "name": "keybase.io go client",
-    "version": "5.5.0"
+    "version": "6.6.3"
   },
-  "ctime": 1594342188,
+  "ctime": 1798764060,
   "expire_in": 504576000,
-  "prev": "3b778ee51cfae0f71fa044ce4159cf5698b644e3e6b840e7e46cc4c88ee07b77",
-  "seqno": 89,
+  "prev": "ca302a940a3ae3495b5350b97b711c66e448d75f0c470882a8647d3dc6ec6328",
+  "seqno": 204,
   "tag": "signature"
 }
 
 which yields the signature:
 
-hKRib2R5hqhkZXRhY2hlZMOpaGFzaF90eXBlCqNrZXnEIwEgTqM/vjhIlTKuL7H+Fh7eBH0HMxF+qMbKOvHwhZQ78HYKp3BheWxvYWTESpcCWcQgO3eO5Rz64PcfoETOQVnPVpi2ROPmuEDn5GzEyI7ge3fEINv9zbt98pa3uXpHHAFVV8Nj5H3HIQjUvTHFTyZagONUAgHCo3NpZ8RAq6QzkI51L9PByfhxE6mikA6irlI6dPTqN1ytB0xH5HoaJBxPfmXG4aj55l7CuoOybY1Uh6WIalibMrkUO9cjBqhzaWdfdHlwZSCkaGFzaIKkdHlwZQildmFsdWXEIJX/gEym2i7EOm6mmPgrb5WcLrQIw525XJ8Spi+jA7epo3RhZ80CAqd2ZXJzaW9uAQ==
+hKRib2R5hqhkZXRhY2hlZMOpaGFzaF90eXBlCqNrZXnEIwEggEHgPyrWD8+Pkhwny8zQEv6Z4NhpOQ4dAbliUyHRfdsKp3BheWxvYWTES5cCzMzEIMowKpQKOuNJW1NQuXtxHGbkSNdfDEcIgqhkfT3G7GMoxCAjwMRo+biFjmI150K7Ku89BtDAkJUppC/JAuZqgeMEJwIBwqNzaWfEQDA8sv/VVQS2E/+Fvkg3lqSBvWciILG5AFcp/ONb32fmaDISC42+XrF0ogKr1IWSrtb3jfQ6LPxKRMKqxvRjHAaoc2lnX3R5cGUgpGhhc2iCpHR5cGUIpXZhbHVlxCAeDOIqrwfX2FWIBqjCtN8cDYLwGGYHsiRNdCr7y8O1RKN0YWfNAgKndmVyc2lvbgE=
 
 And finally, I am proving ownership of this host by posting or
 appending to this document.
