@@ -9,6 +9,7 @@ import OffTheClock from "../components/cards/OffTheClockCard.astro";
 import Help from "../components/cards/HelpCard.astro";
 import Facts from "../components/cards/FactsCard.astro";
 import Legal from "../components/cards/LegalCard.astro";
+import { profilePage } from "../lib/person";
 
 // Each card has its own job, so that nothing shows up twice. Before adding
 // something new, find the one place where it fits best:
@@ -34,6 +35,8 @@ import Legal from "../components/cards/LegalCard.astro";
 
 <Layout
     description="Ben Soyka is a computer science student at the University of Minnesota, a software engineer intern, a photographer, and a student leader."
+    ogType="profile"
+    jsonLd={profilePage}
 >
     <div
         class="max-w-7xl mx-auto p-3 md:p-6 grid grid-cols-2 gap-4 md:grid-cols-4"

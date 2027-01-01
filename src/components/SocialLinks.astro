@@ -31,11 +31,12 @@ const socials = [
 ];
 ---
 
+{/* rel="me" tells search engines that these profiles are mine */}
 <ul class="flex items-center gap-1 -ml-2">
     {
         socials.map(({ name, link, paths }) => (
             <li class="mt-0!">
-                <a href={link} aria-label={name} title={name} class="link-plain block p-2 hover:scale-110 transition-transform duration-200">
+                <a href={link} rel="me" aria-label={name} title={name} class="link-plain block p-2 hover:scale-110 transition-transform duration-200">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
