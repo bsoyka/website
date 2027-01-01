@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import BentoCard from "../../components/BentoCard.astro";
 import LegalCard from "../../components/cards/LegalCard.astro";
+import { article } from "../../lib/person";
 
 export async function getStaticPaths() {
     const notes = await getCollection("notes");
@@ -14,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { note } = Astro.props;
-const { title, summary, updated } = note.data;
+const { title, summary, published, updated } = note.data;
 const { Content } = await render(note);
 
 // Frontmatter dates are midnight UTC, so format them in UTC too
@@ -29,6 +30,15 @@ const updatedText = updated.toLocaleDateString("en-US", {
     ogTitle={title}
     description={summary}
     ogImage={{ path: `/og/${note.id}.png`, alt: `${title}, a note by Ben Soyka` }}
+    ogType="article"
+    jsonLd={article({
+        path: `/notes/${note.id}`,
+        title,
+        summary,
+        image: `/og/${note.id}.png`,
+        published,
+        updated,
+    })}
 >
     {/* No card animation here, so the text shows before any JavaScript loads */}
     <div class="max-w-2xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4">
