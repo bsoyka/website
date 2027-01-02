@@ -16,7 +16,13 @@ export const GET: APIRoute = async () => {
         .replace(/\.astro$/, "")
         .replace(/\/index$/, "/"),
     )
-    .filter((path) => !/^\/(404|500)$/.test(path) && !path.includes("["))
+    // Mockups are drafts, so they stay out
+    .filter(
+      (path) =>
+        !/^\/(404|500)$/.test(path) &&
+        !path.includes("[") &&
+        !path.startsWith("/mockups"),
+    )
     .concat(notes.map((note) => `/notes/${note.id}`))
     .concat(Object.values(policies).map(({ slug }) => `/${slug}`))
     .sort();

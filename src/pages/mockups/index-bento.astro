@@ -1,0 +1,222 @@
+---
+// MOCKUP: the projects index as a bento shelf. Cards come in a few sizes: one
+// featured project, ones that lead with a number, and plain ones.
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Icon from "../../components/Icon.astro";
+import LegalCard from "../../components/cards/LegalCard.astro";
+import MockupBar from "../../mockups/MockupBar.astro";
+import { bySlug, daysUntil, href, kinds, years } from "../../mockups/projects";
+
+const featured = bySlug("aeolus");
+const days = daysUntil("2027-06-14");
+
+// The order and shape of the rest of the shelf. "stat" cards are two columns
+// wide and lead with the project's number.
+const shelf = [
+    { slug: "wikipedia-bot", shape: "stat", tone: "bg-cool" },
+    { slug: "statistician", shape: "plain", tone: "bg-card" },
+    { slug: "website", shape: "plain", tone: "bg-card" },
+    { slug: "cse-week", shape: "stat", tone: "bg-warm" },
+    { slug: "hyperion", shape: "plain", tone: "bg-card" },
+    { slug: "level-1", shape: "plain", tone: "bg-card" },
+    { slug: "advent-of-code", shape: "plain", tone: "bg-card" },
+    { slug: "verticality", shape: "plain", tone: "bg-card" },
+    { slug: "rotaract", shape: "plain", tone: "bg-card" },
+    { slug: "blue-heartbeat", shape: "plain", tone: "bg-card" },
+].map((item) => ({ ...item, project: bySlug(item.slug) }));
+
+const photography = bySlug("photography");
+---
+
+<Layout title="Projects" description="Mockup: projects as a bento shelf.">
+    <div
+        class="max-w-7xl mx-auto p-3 md:p-6 grid grid-cols-2 gap-4 md:grid-cols-4"
+        id="cards"
+        data-animate-cards
+    >
+        <MockupBar path="index-bento" />
+        <SiteHeader />
+
+        <div class="col-span-full bg-card rounded-lg p-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+            <div>
+                <h1 class="heading text-4xl md:text-5xl">Projects</h1>
+                <p class="text-lg max-w-xl">
+                    The side quests, in one place: things I've built, flown,
+                    and&nbsp;run.
+                </p>
+            </div>
+            <div class="filters flex flex-wrap gap-2" role="group" aria-label="Show">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                {
+                    Object.entries(kinds).map(([kind, { label }]) => (
+                        <button type="button" data-filter={kind} aria-pressed="false">
+                            {label}
+                        </button>
+                    ))
+                }
+            </div>
+        </div>
+
+        <a
+            href={href(featured)}
+            data-kind={featured.kind}
+            class="featured link-plain group col-span-2 md:row-span-2 relative overflow-hidden bg-primary color-white! rounded-lg p-6 lg:p-8 flex flex-col min-h-96"
+        >
+            <Icon name="rocket" class="absolute size-72 -right-12 -top-10 opacity-15 stroke-1" />
+            <p class="relative flex items-center gap-2 text-sm font-medium">
+                <span class="size-2 rounded-full bg-white"></span>
+                In progress &middot; {kinds[featured.kind].label}
+            </p>
+            <h2 class="relative font-display font-bold text-5xl lg:text-6xl leading-none mt-auto pt-10">
+                {featured.name}
+            </h2>
+            <p class="relative text-lg mt-3 max-w-md">{featured.summary}</p>
+            <div class="relative flex flex-wrap items-end justify-between gap-4 mt-6 pt-5 border-t border-white/25">
+                <p class="flex items-baseline gap-2.5">
+                    <strong class="font-display text-5xl leading-none">{days}</strong>
+                    <span>days until launch week</span>
+                </p>
+                <p class="flex items-center gap-2 font-medium">
+                    {featured.role}, {featured.org}
+                    <Icon
+                        name="arrow-right"
+                        class="size-5 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                    />
+                </p>
+            </div>
+        </a>
+
+        {
+            shelf.map(({ project, shape, tone }) => (
+                <a
+                    href={href(project)}
+                    data-kind={project.kind}
+                    class:list={[
+                        "tile link-plain group rounded-lg p-6 flex flex-col color-ink!",
+                        tone,
+                        shape === "stat" ? "col-span-2" : "col-span-2 md:col-span-1",
+                    ]}
+                >
+                    <p class="flex items-center gap-2 text-sm text-muted">
+                        <Icon name={kinds[project.kind].icon} class="size-4" />
+                        {kinds[project.kind].label}
+                        <span class="ml-auto font-mono text-xs">{years(project)}</span>
+                    </p>
+                    {shape === "stat" && project.stat ? (
+                        <div class="flex flex-wrap items-end gap-x-6 gap-y-2 mt-4">
+                            <p class="shrink-0">
+                                <strong class="block font-display text-5xl leading-none">
+                                    {project.stat.value}
+                                </strong>
+                                <span class="text-sm text-muted">{project.stat.label}</span>
+                            </p>
+                            <div class="flex-1 min-w-48">
+                                <h2 class="font-display font-bold text-2xl leading-tight">
+                                    {project.name}
+                                </h2>
+                                <p class="text-sm mt-1">{project.summary}</p>
+                            </div>
+                        </div>
+                    ) : (
+                        <>
+                            <h2 class="font-display font-bold text-2xl leading-tight mt-4">
+                                {project.name}
+                            </h2>
+                            <p class="text-sm mt-1.5 mb-4">{project.summary}</p>
+                        </>
+                    )}
+                    <p class="flex items-center justify-between gap-2 text-sm font-medium color-link mt-auto pt-3">
+                        {project.role}
+                        <Icon
+                            name="arrow-right"
+                            class="size-5 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                        />
+                    </p>
+                </a>
+            ))
+        }
+
+        <a
+            href={href(photography)}
+            data-kind={photography.kind}
+            class="link-plain group col-span-full rounded-lg px-6 py-5 bg-dark color-white! flex flex-wrap items-center gap-x-6 gap-y-2"
+        >
+            <Icon name="camera" class="size-6 shrink-0" />
+            <h2 class="font-display font-bold text-2xl">{photography.name}</h2>
+            <p class="text-sm opacity-80 flex-1 min-w-56">
+                {photography.summary}
+            </p>
+            <p class="flex items-center gap-2 font-medium">
+                soyka.photos
+                <Icon
+                    name="arrow-right"
+                    class="size-5 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                />
+            </p>
+        </a>
+
+        <LegalCard colSpan="col-span-full" inline />
+    </div>
+</Layout>
+
+<script>
+    // Show one kind of project at a time. Cards that don't match are taken out
+    // of the grid, and the rest close up around them.
+    const buttons = document.querySelectorAll<HTMLElement>("[data-filter]");
+    const cards = document.querySelectorAll<HTMLElement>("[data-kind]");
+
+    buttons.forEach((button) =>
+        button.addEventListener("click", () => {
+            const kind = button.dataset.filter;
+            buttons.forEach((other) =>
+                other.setAttribute("aria-pressed", String(other === button)),
+            );
+            cards.forEach((card) => {
+                card.hidden = kind !== "all" && card.dataset.kind !== kind;
+            });
+        }),
+    );
+</script>
+
+<style>
+    #cards {
+        grid-auto-flow: dense;
+    }
+
+    [hidden] {
+        display: none;
+    }
+
+    .filters button {
+        padding: 0.4rem 0.9rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-weight: 500;
+        transition:
+            background-color 0.2s,
+            color 0.2s;
+    }
+
+    .filters button:hover {
+        background-color: var(--cool);
+    }
+
+    .filters button[aria-pressed="true"] {
+        background-color: var(--ink);
+        border-color: var(--ink);
+        color: var(--card);
+    }
+
+    .tile,
+    .featured {
+        transition: transform 0.2s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .tile:hover,
+        .featured:hover {
+            transform: translateY(-3px);
+        }
+    }
+</style>

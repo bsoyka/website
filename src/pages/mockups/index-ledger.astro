@@ -1,0 +1,172 @@
+---
+// MOCKUP: the projects index as a ledger. One line per project, no pictures,
+// with what's going now kept apart from what's finished.
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import BentoCard from "../../components/BentoCard.astro";
+import Icon from "../../components/Icon.astro";
+import LegalCard from "../../components/cards/LegalCard.astro";
+import MockupBar from "../../mockups/MockupBar.astro";
+import {
+    href,
+    kinds,
+    month,
+    projects,
+    type Project,
+} from "../../mockups/projects";
+
+// Newest first in both lists: by when it started if it's still going, and by
+// when it ended if it's done
+const newest = (a: Project, b: Project) =>
+    (b.end ?? b.start).localeCompare(a.end ?? a.start);
+const groups = [
+    {
+        title: "Going now",
+        tone: "cool",
+        items: projects.filter((project) => !project.end).sort(newest),
+    },
+    {
+        title: "Wrapped up",
+        tone: "plain",
+        items: projects.filter((project) => project.end).sort(newest),
+    },
+] as const;
+
+const dates = ({ start, end }: { start: string; end?: string }) =>
+    !end ? `${month(start)} – now` : start === end ? month(start) : `${month(start)} – ${month(end)}`;
+---
+
+<Layout title="Projects" description="Mockup: projects as a ledger.">
+    <div
+        class="max-w-4xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4"
+        id="cards"
+        data-animate-cards
+    >
+        <MockupBar path="index-ledger" />
+        <SiteHeader />
+
+        <BentoCard>
+            <h1 class="heading text-4xl md:text-5xl">Projects</h1>
+            <p class="text-lg">
+                The side quests, in one place: things I've built, flown,
+                and&nbsp;run. {groups[0].items.length} are going right&nbsp;now.
+            </p>
+        </BentoCard>
+
+        {
+            groups.map(({ title, tone, items }) => (
+                <BentoCard tone={tone}>
+                    <h2 class="flex items-baseline gap-3 heading text-3xl">
+                        {title}
+                        <span class="font-mono font-normal text-sm text-muted">
+                            {items.length}
+                        </span>
+                    </h2>
+                    <ul class="ledger -mx-3">
+                        {items.map((project) => (
+                            <li>
+                                <a href={href(project)} class="link-plain group">
+                                    <span class="dates font-mono text-xs text-muted">
+                                        {dates(project)}
+                                    </span>
+                                    <span class="what">
+                                        <span class="flex flex-wrap items-baseline gap-x-2.5">
+                                            <span class="font-display font-bold text-xl color-ink">
+                                                {project.name}
+                                            </span>
+                                            <span class="text-sm text-muted">
+                                                {project.org
+                                                    ? `${project.role}, ${project.org}`
+                                                    : project.role}
+                                            </span>
+                                        </span>
+                                        <span class="block text-sm color-ink mt-0.5">
+                                            {project.summary}
+                                        </span>
+                                    </span>
+                                    <span class="kind flex items-center gap-1.5 text-sm text-muted">
+                                        <Icon name={kinds[project.kind].icon} class="size-4" />
+                                        {kinds[project.kind].label}
+                                    </span>
+                                    <Icon
+                                        name="arrow-right"
+                                        class="arrow size-5 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                                    />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </BentoCard>
+            ))
+        }
+
+        <LegalCard inline />
+    </div>
+</Layout>
+
+<style>
+    .ledger li {
+        margin-top: 0;
+    }
+
+    .ledger li + li {
+        border-top: 1px solid var(--line);
+    }
+
+    .ledger a {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "dates kind"
+            "what arrow";
+        align-items: center;
+        gap: 0.25rem 1rem;
+        padding: 0.9rem 0.75rem;
+        border-radius: 0.5rem;
+        transition: background-color 0.2s;
+    }
+
+    .ledger a:hover {
+        background-color: var(--page);
+    }
+
+    .dates {
+        grid-area: dates;
+    }
+
+    .what {
+        grid-area: what;
+    }
+
+    .kind {
+        grid-area: kind;
+        justify-self: end;
+    }
+
+    .ledger :global(.arrow) {
+        grid-area: arrow;
+        justify-self: end;
+    }
+
+    /* With room, each line reads across: when, what, which kind */
+    @media (min-width: 768px) {
+        .ledger a {
+            grid-template-columns: 9.5rem 1fr 7rem auto;
+            grid-template-areas: "dates what kind arrow";
+            align-items: start;
+        }
+
+        .dates {
+            padding-top: 0.45rem;
+        }
+
+        .kind {
+            justify-self: start;
+            padding-top: 0.3rem;
+        }
+
+        .ledger :global(.arrow) {
+            margin-top: 0.3rem;
+        }
+    }
+</style>

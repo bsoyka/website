@@ -1,0 +1,244 @@
+---
+// MOCKUP: a project page as a flight card, the form a flyer fills out at the
+// launch table. Every rocket would get one, so they all read the same way.
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import BentoCard from "../../components/BentoCard.astro";
+import Icon from "../../components/Icon.astro";
+import LegalCard from "../../components/cards/LegalCard.astro";
+import MockupBar from "../../mockups/MockupBar.astro";
+import Todo from "../../mockups/Todo.astro";
+import { bySlug, href } from "../../mockups/projects";
+
+const project = bySlug("level-1");
+
+// An empty value is one I couldn't know, and shows as a blank to fill in
+const fields = [
+    { label: "Flyer", value: "Ben Soyka", span: 2 },
+    { label: "Date", value: "", span: 1 },
+    { label: "Launch site", value: "", span: 1 },
+    { label: "Rocket name", value: "", span: 2 },
+    { label: "Built by", value: "Me, from my own design", span: 2 },
+    { label: "Motor", value: "", span: 1 },
+    { label: "Length", value: "", span: 1 },
+    { label: "Diameter", value: "", span: 1 },
+    { label: "Weight", value: "", span: 1 },
+    { label: "Recovery", value: "", span: 2 },
+    { label: "Altitude reached", value: "1,995 ft", span: 2 },
+];
+
+const boxes = [
+    { label: "Certification flight", checked: true },
+    { label: "Level 1", checked: true },
+    { label: "Level 2", checked: false },
+    { label: "Level 3", checked: false },
+];
+
+const after = ["hyperion", "aeolus"].map(bySlug);
+---
+
+<Layout title="Level 1 rocket" description={project.summary}>
+    <div
+        class="max-w-6xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 lg:grid-cols-5"
+        id="cards"
+        data-animate-cards
+    >
+        <MockupBar path="detail-flightcard" />
+        <SiteHeader />
+
+        <BentoCard colSpan="lg:col-span-5" classes="lg:p-8!">
+            <p class="text-sm text-muted">
+                <a href="/mockups/index-bento">Projects</a> / Rockets
+            </p>
+            <h1 class="heading text-5xl md:text-6xl mt-3">Level 1 rocket</h1>
+            <p class="text-xl max-w-3xl">
+                I designed and built a rocket, flew it to 1,995&nbsp;feet, and
+                got it back in one piece. That earned my Level&nbsp;1
+                high-power certification from the Tripoli Rocketry
+                Association.
+            </p>
+        </BentoCard>
+
+        <section class="card lg:col-span-3 bg-warm rounded-lg p-6 lg:p-8" aria-labelledby="card-title">
+            <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pb-4">
+                <h2 id="card-title" class="font-mono font-medium tracking-widest">FLIGHT CARD</h2>
+                <p class="font-mono text-xs text-muted">TRIPOLI ROCKETRY ASSOCIATION</p>
+            </header>
+
+            <dl class="grid grid-cols-2 gap-x-6">
+                {
+                    fields.map(({ label, value, span }) => (
+                        <div class:list={["field", span === 2 && "col-span-2"]}>
+                            <dt class="font-mono text-xs text-muted">{label.toUpperCase()}</dt>
+                            <dd class="font-display font-bold text-xl leading-tight">
+                                {value || <Todo inline>fill in</Todo>}
+                            </dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            <ul class="flex flex-wrap gap-x-6 gap-y-2 mt-5">
+                {
+                    boxes.map(({ label, checked }) => (
+                        <li class="flex items-center gap-2 mt-0!">
+                            <span class:list={["box", checked && "checked"]}>
+                                {checked && <Icon name="check" class="size-4" />}
+                            </span>
+                            <span class="sr-only">{checked ? "Checked: " : "Not checked: "}</span>
+                            {label}
+                        </li>
+                    ))
+                }
+            </ul>
+
+            <p class="stamp font-mono font-medium tracking-widest">CERTIFIED</p>
+        </section>
+
+        <div class="lg:col-span-2 flex flex-col gap-4">
+            <BentoCard tone="cool" classes="flex-1 flex flex-col">
+                <h2 class="heading text-3xl">The flight</h2>
+                <svg class="profile mt-auto" viewBox="0 0 320 190" role="img" aria-label="A sketch of the flight: straight up to 1,995 feet, then a slower descent under a parachute.">
+                    <path class="ground" d="M8 172 H312" />
+                    <path class="up" d="M40 172 C 58 112, 84 60, 112 50" />
+                    <path class="down" d="M112 50 C 170 64, 240 122, 292 172" />
+                    <path class="mark" d="M112 50 V172" />
+                    <circle cx="112" cy="50" r="5" />
+                    <text x="112" y="18" text-anchor="middle">1,995 ft</text>
+                    <text class="small" x="112" y="34" text-anchor="middle">top of the flight</text>
+                    <text class="small" x="34" y="186">launch</text>
+                    <text class="small" x="262" y="186">landing</text>
+                </svg>
+                <div class="mt-3">
+                    <Todo>Swap this sketch for the real trace from the altimeter.</Todo>
+                </div>
+            </BentoCard>
+            <BentoCard title="What Level 1 means">
+                <p>
+                    Level&nbsp;1 is the first step in high-power rocketry. You
+                    build a rocket, fly it on a high-power motor in front of a
+                    certified member, and bring it back in good enough shape to
+                    fly&nbsp;again.
+                </p>
+            </BentoCard>
+        </div>
+
+        <BentoCard title="The story" colSpan="lg:col-span-3">
+            <div class="mt-3">
+                <Todo>
+                    Why you built this one, what went wrong on the way, and how
+                    the flight felt. Two or three photos would go here too.
+                </Todo>
+            </div>
+        </BentoCard>
+
+        <BentoCard title="What came after" colSpan="lg:col-span-2">
+            <ul class="mt-3">
+                {
+                    after.map((other) => (
+                        <li>
+                            <a href={href(other)} class="font-medium">{other.name}</a>
+                            <span class="block text-sm text-muted">{other.summary}</span>
+                        </li>
+                    ))
+                }
+            </ul>
+        </BentoCard>
+
+        <LegalCard colSpan="lg:col-span-5" inline />
+    </div>
+</Layout>
+
+<style>
+    .card {
+        position: relative;
+    }
+
+    .card header {
+        border-bottom: 2px solid var(--ink);
+    }
+
+    /* Each blank is a line to write on, like on the paper form */
+    .field {
+        padding: 0.7rem 0 0.5rem;
+        border-bottom: 1px solid var(--muted);
+    }
+
+    .box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.25rem;
+        height: 1.25rem;
+        border: 1.5px solid var(--ink);
+        border-radius: 0.2rem;
+    }
+
+    /* The one use of ember on the page: a rubber stamp, a little crooked */
+    .stamp {
+        display: inline-block;
+        margin-top: 1.25rem;
+        padding: 0.3rem 0.8rem;
+        border: 3px solid var(--brand-ember);
+        border-radius: 0.4rem;
+        color: var(--brand-ember);
+        font-size: 1.25rem;
+        transform: rotate(-8deg);
+        opacity: 0.85;
+    }
+
+    /* With room, it lands over the corner of the form */
+    @media (min-width: 640px) {
+        .stamp {
+            position: absolute;
+            right: 1.5rem;
+            bottom: 4.5rem;
+            margin-top: 0;
+        }
+    }
+
+    .profile path {
+        fill: none;
+        stroke-linecap: round;
+    }
+
+    .profile .ground {
+        stroke: var(--muted);
+        stroke-width: 2;
+    }
+
+    .profile .up {
+        stroke: var(--link);
+        stroke-width: 4;
+    }
+
+    .profile .down {
+        stroke: var(--link);
+        stroke-width: 3;
+        stroke-dasharray: 2 8;
+    }
+
+    .profile .mark {
+        stroke: var(--muted);
+        stroke-width: 1;
+        stroke-dasharray: 3 4;
+    }
+
+    .profile circle {
+        fill: var(--link);
+    }
+
+    .profile text {
+        fill: var(--ink);
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 17px;
+    }
+
+    .profile .small {
+        fill: var(--muted);
+        font-family: var(--font-sans);
+        font-weight: 400;
+        font-size: 11px;
+    }
+</style>

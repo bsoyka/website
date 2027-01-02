@@ -1,0 +1,76 @@
+---
+// MOCKUP: the list of project mockups, with what each one is for.
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import BentoCard from "../../components/BentoCard.astro";
+import IconLink from "../../components/IconLink.astro";
+import { mockups } from "../../mockups/projects";
+
+const notes: Record<string, string> = {
+    "index-bento": "Cards in a few sizes, with one featured project and filters by kind",
+    "index-ledger": "One line per project, no pictures, split into going and done",
+    "index-timeline": "A bar per project, so the overlap shows how many run at once",
+    "index-quests": "A quest log with objectives to tick off, after the intro's \"side quests\"",
+    "detail-bento": "A grid of its own: countdown, numbers, milestones, people, photos",
+    "detail-article": "Reads like a note, with the facts in a column beside it",
+    "detail-readme": "The page is the demo: its numbers are read from the project",
+    "detail-flightcard": "The form from the launch table, the same for every rocket",
+    home: "Three ways in: links in the intro, links in Right now, and a new card",
+};
+
+const groups = ["Index", "Project page", "Homepage"].map((group) => ({
+    group,
+    items: mockups.filter((mockup) => mockup.group === group),
+}));
+
+const headings: Record<string, string> = {
+    Index: "The list of projects, four ways",
+    "Project page": "One project's page, four ways",
+    Homepage: "Getting there from the homepage",
+};
+---
+
+<Layout title="Project mockups" description="Mockups of project pages.">
+    <div
+        class="max-w-2xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4"
+        id="cards"
+        data-animate-cards
+    >
+        <SiteHeader />
+
+        <BentoCard>
+            <h1 class="heading text-4xl md:text-5xl">Project mockups</h1>
+            <p class="text-lg">
+                Nine sketches of how projects could look on this site. They
+                share one set of facts, from my CV and this site. Anything in a
+                dashed box is a blank for me to fill&nbsp;in.
+            </p>
+        </BentoCard>
+
+        {
+            groups.map(({ group, items }) => (
+                <BentoCard>
+                    <h2 class="heading text-2xl">{headings[group]}</h2>
+                    <ul class="-mx-3">
+                        {items.map(({ path, name }) => (
+                            <li class="m-0!">
+                                <IconLink
+                                    label={name}
+                                    detail={notes[path]}
+                                    link={`/mockups/${path}`}
+                                    icon={
+                                        group === "Index"
+                                            ? "book"
+                                            : group === "Homepage"
+                                              ? "arrow-right"
+                                              : "rocket"
+                                    }
+                                />
+                            </li>
+                        ))}
+                    </ul>
+                </BentoCard>
+            ))
+        }
+    </div>
+</Layout>

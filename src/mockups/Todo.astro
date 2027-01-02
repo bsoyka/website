@@ -1,0 +1,42 @@
+---
+// Marks something the mockup couldn't know, for Ben to write or supply. It isn't
+// part of any design.
+interface Props {
+    // Sit in a line of text instead of taking a block of its own
+    inline?: boolean;
+}
+
+const { inline = false } = Astro.props;
+const Tag = inline ? "span" : "p";
+---
+
+<Tag class:list={["todo", inline ? "todo-inline" : "todo-block"]}><slot /></Tag>
+
+<style>
+    .todo {
+        border: 1px dashed var(--muted);
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        font-weight: 400;
+        border-radius: 0.375rem;
+    }
+
+    .todo-inline {
+        padding: 0.05em 0.4em;
+    }
+
+    .todo-inline::before {
+        content: "? ";
+    }
+
+    .todo-block {
+        padding: 0.6em 0.8em;
+        line-height: 1.5;
+    }
+
+    .todo-block::before {
+        content: "YOURS TO WRITE · ";
+        font-weight: 500;
+    }
+</style>

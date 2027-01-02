@@ -1,0 +1,34 @@
+---
+// The strip at the top of every mockup: which one this is, and the way to the
+// next. It isn't part of any design.
+import { mockups } from "./projects";
+
+interface Props {
+    path: string;
+}
+
+const index = mockups.findIndex((mockup) => mockup.path === Astro.props.path);
+const { group, name } = mockups[index];
+const previous = mockups[(index + mockups.length - 1) % mockups.length];
+const next = mockups[(index + 1) % mockups.length];
+---
+
+<nav
+    class="mockup-bar col-span-full flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 rounded-lg font-mono text-xs"
+    aria-label="Mockups"
+>
+    <span class="font-medium">MOCKUP {index + 1}/{mockups.length}</span>
+    <span>{group}: {name}</span>
+    <span class="flex gap-4 ml-auto">
+        <a href={`/mockups/${previous.path}`}>&larr; Previous</a>
+        <a href="/mockups">All</a>
+        <a href={`/mockups/${next.path}`}>Next &rarr;</a>
+    </span>
+</nav>
+
+<style>
+    .mockup-bar {
+        border: 1px dashed var(--muted);
+        color: var(--muted);
+    }
+</style>

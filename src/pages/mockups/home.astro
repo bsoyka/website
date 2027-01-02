@@ -1,0 +1,53 @@
+---
+// MOCKUP: the homepage, with three ways in to the projects. They're
+// independent, so any one of them could ship without the others.
+import Layout from "../../layouts/Layout.astro";
+import Photography from "../../components/cards/PhotographyCard.astro";
+import Writing from "../../components/cards/WritingCard.astro";
+import Stats from "../../components/cards/StatsCard.astro";
+import OffTheClock from "../../components/cards/OffTheClockCard.astro";
+import Help from "../../components/cards/HelpCard.astro";
+import Facts from "../../components/cards/FactsCard.astro";
+import Legal from "../../components/cards/LegalCard.astro";
+import MockupBar from "../../mockups/MockupBar.astro";
+import Intro from "../../mockups/IntroCardLinked.astro";
+import Now from "../../mockups/NowCardLinked.astro";
+import ProjectsStrip from "../../mockups/ProjectsStrip.astro";
+---
+
+<Layout description="Mockup: ways in to the projects from the homepage.">
+    <div
+        class="max-w-7xl mx-auto p-3 md:p-6 grid grid-cols-2 gap-4 md:grid-cols-4"
+        id="cards"
+        data-animate-cards
+    >
+        <MockupBar path="home" />
+        <ol class="changes col-span-full px-4 py-3 rounded-lg font-mono text-xs flex flex-col gap-1">
+            <li><b>1</b> Intro: the side quests in the last sentence are links.</li>
+            <li><b>2</b> Right now: a role that has a project page links to it.</li>
+            <li><b>3</b> A new Projects card, between Off the clock and the help card.</li>
+        </ol>
+
+        <Intro />
+        <Now />
+        <Photography />
+        <Stats />
+        <Writing />
+        <OffTheClock />
+        <ProjectsStrip />
+        <Help />
+        <Facts />
+        <Legal colSpan="col-span-2 md:col-span-4" inline />
+    </div>
+</Layout>
+
+<style>
+    .changes {
+        border: 1px dashed var(--muted);
+        color: var(--muted);
+    }
+
+    .changes li {
+        margin-top: 0;
+    }
+</style>

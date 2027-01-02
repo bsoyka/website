@@ -1,0 +1,252 @@
+---
+// MOCKUP: a project page as its own bento grid, for a project with a lot of
+// parts: a countdown, numbers, milestones, people, and photos.
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import BentoCard from "../../components/BentoCard.astro";
+import Icon from "../../components/Icon.astro";
+import LegalCard from "../../components/cards/LegalCard.astro";
+import MockupBar from "../../mockups/MockupBar.astro";
+import Todo from "../../mockups/Todo.astro";
+import { bySlug, daysUntil, href } from "../../mockups/projects";
+
+const project = bySlug("aeolus");
+const days = daysUntil("2027-06-14");
+
+const numbers = [
+    { value: "30,000", label: "feet, the altitude we're aiming for" },
+    { value: "43", label: "people on the team" },
+    { value: "5", label: "subsystem teams building it" },
+];
+
+const milestones = [
+    { when: "September 2025", text: "Took over as project lead", done: true },
+    { when: "", text: "Passed the preliminary design review", done: true },
+    { when: "March 2027", text: "Test launch", done: false },
+    {
+        when: "June 14–19, 2027",
+        text: "Launch week at IREC in Midland, Texas",
+        done: false,
+    },
+];
+
+const photos = [
+    { span: "col-span-2", label: "The rocket, or a render of it" },
+    { span: "col-span-1", label: "The team at the design review" },
+    { span: "col-span-1", label: "Something being built" },
+];
+
+const related = ["hyperion", "level-1"].map(bySlug);
+---
+
+<Layout title="Aeolus" description={project.summary}>
+    <div
+        class="max-w-6xl mx-auto p-3 md:p-6 grid grid-cols-2 gap-4 md:grid-cols-4"
+        id="cards"
+        data-animate-cards
+    >
+        <MockupBar path="detail-bento" />
+        <SiteHeader />
+
+        <BentoCard colSpan="col-span-2 md:col-span-4 lg:col-span-3" classes="lg:p-8!">
+            <p class="text-sm text-muted">
+                <a href="/mockups/index-bento">Projects</a> / Rockets
+            </p>
+            <h1 class="heading text-5xl md:text-6xl mt-3">Aeolus</h1>
+            <p class="text-xl max-w-2xl">
+                Aeolus is the UMN Rocket Team's entry in the 2027 International
+                Rocket Engineering Competition: a rocket built to reach
+                30,000&nbsp;feet and control its own roll on the way up. I'm the
+                project&nbsp;lead.
+            </p>
+            <dl class="facts flex flex-wrap gap-x-10 gap-y-3 mt-6">
+                <div><dt>Role</dt><dd>Project lead</dd></div>
+                <div>
+                    <dt>Team</dt>
+                    <dd><a href="https://rkt.aem.umn.edu/">UMN Rocket Team</a></dd>
+                </div>
+                <div><dt>Since</dt><dd>September 2025</dd></div>
+                <div>
+                    <dt>Status</dt>
+                    <dd class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-accent"></span>In progress
+                    </dd>
+                </div>
+            </dl>
+        </BentoCard>
+
+        <div class="col-span-2 md:col-span-4 lg:col-span-1 bg-primary color-white rounded-lg p-6 flex flex-col justify-end">
+            <p>
+                <strong class="block font-display text-7xl leading-none" data-countdown="2027-06-14"
+                    >{days}</strong
+                >
+                <span class="block text-xl font-medium mt-1">days until launch week</span>
+            </p>
+            <p class="text-sm opacity-90 mt-3">
+                IREC 2027 &middot; June 14–19<br />Midland, Texas
+            </p>
+        </div>
+
+        <BentoCard title="What I do" colSpan="col-span-2">
+            <p>
+                A rocket this size is a people project as much as an
+                engineering one. My job is keeping 43 people, five subsystem
+                teams, our mentors, and our outside partners all pointed at the
+                same launch&nbsp;date.
+            </p>
+            <div class="mt-4">
+                <Todo>
+                    What a normal week looks like, the hardest call so far, and
+                    as much about budget and sponsors as you want public.
+                </Todo>
+            </div>
+        </BentoCard>
+
+        <BentoCard title="By the numbers" tone="cool" colSpan="col-span-2">
+            <ul class="grid grid-cols-[1.5fr_1fr_1fr] gap-x-6 mt-4">
+                {
+                    numbers.map(({ value, label }) => (
+                        <li class="mt-0!">
+                            <strong class="block font-display text-4xl sm:text-5xl leading-none">
+                                {value}
+                            </strong>
+                            <span class="block text-sm mt-1.5">{label}</span>
+                        </li>
+                    ))
+                }
+            </ul>
+            <p class="text-sm mt-5">
+                The new part is active roll control, which the team first flew
+                on <a href="#">Hyperion</a> in 2026. Aeolus takes it to
+                competition altitude.
+            </p>
+        </BentoCard>
+
+        <BentoCard title="Milestones" colSpan="col-span-2">
+            <ol class="steps mt-4">
+                {
+                    milestones.map(({ when, text, done }) => (
+                        <li class:list={[done && "done"]}>
+                            <span class="dot">
+                                {done && <Icon name="check" class="size-3.5" />}
+                            </span>
+                            <span class="block font-medium leading-snug">{text}</span>
+                            <span class="block text-sm text-muted">
+                                {when || <Todo inline>when</Todo>}
+                            </span>
+                        </li>
+                    ))
+                }
+            </ol>
+        </BentoCard>
+
+        <BentoCard title="The people" tone="warm" colSpan="col-span-2" classes="flex flex-col">
+            <p>
+                <a class="font-medium" href="https://www.drewmiler.com/">Drew&nbsp;Miler</a>
+                is our chief engineer. He leads the engineering side and designed
+                the motor, while I run the project. His site has the technical
+                story and our preliminary design&nbsp;review.
+            </p>
+            <p class="my-4">
+                <a class="btn-ember inline-flex items-center gap-2" href="https://www.drewmiler.com/projects/aeolus/">
+                    Read Drew's side of Aeolus
+                    <Icon name="arrow-right" class="size-5" />
+                </a>
+            </p>
+            <div class="mt-auto">
+                <Todo>The other leads you want to name, and the team's sponsors.</Todo>
+            </div>
+        </BentoCard>
+
+        {
+            photos.map(({ span, label }) => (
+                <div class:list={["photo rounded-lg flex items-end p-4 min-h-56", span]}>
+                    <Todo>Photo: {label}</Todo>
+                </div>
+            ))
+        }
+
+        <div class="col-span-2 md:col-span-4 bg-card rounded-lg px-6 py-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <h2 class="font-display font-bold text-2xl w-full md:w-auto">More rockets</h2>
+            <ul class="flex flex-wrap gap-x-8 gap-y-2 flex-1">
+                {
+                    related.map((other) => (
+                        <li class="mt-0!">
+                            <a href={href(other)} class="font-medium">{other.name}</a>
+                            <span class="text-sm text-muted">&nbsp;{other.role}</span>
+                        </li>
+                    ))
+                }
+            </ul>
+            <a href="/mockups/index-bento" class="btn-primary-outline">All projects</a>
+        </div>
+
+        <LegalCard colSpan="col-span-2 md:col-span-4" inline />
+    </div>
+</Layout>
+
+<script>
+    // Keep the countdown right on a page that was built days ago
+    document.querySelectorAll<HTMLElement>("[data-countdown]").forEach((element) => {
+        const left = Date.parse(element.dataset.countdown!) - Date.now();
+        element.textContent = String(Math.max(0, Math.ceil(left / 86_400_000)));
+    });
+</script>
+
+<style>
+    .facts dt {
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+
+    .facts dd {
+        font-weight: 500;
+    }
+
+    /* A line runs down through the dots, solid for what's done */
+    .steps li {
+        position: relative;
+        margin-top: 0;
+        padding: 0 0 1.25rem 2.25rem;
+    }
+
+    .steps li:last-child {
+        padding-bottom: 0;
+    }
+
+    .steps li:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        left: 0.65rem;
+        top: 1.5rem;
+        bottom: 0.1rem;
+        border-left: 2px dashed var(--line);
+    }
+
+    .steps li.done:not(:last-child)::before {
+        border-left: 2px solid var(--link);
+    }
+
+    .dot {
+        position: absolute;
+        left: 0;
+        top: 0.05rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.4rem;
+        height: 1.4rem;
+        border: 2px solid var(--muted);
+        border-radius: 50%;
+    }
+
+    .done .dot {
+        border-color: var(--link);
+        background-color: var(--link);
+        color: var(--card);
+    }
+
+    .photo {
+        border: 2px dashed var(--line);
+    }
+</style>

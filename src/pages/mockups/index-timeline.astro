@@ -1,0 +1,273 @@
+---
+// MOCKUP: the projects index as a timeline. Every project is a bar from when it
+// started to when it ended, so the overlap shows how many run at once.
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import BentoCard from "../../components/BentoCard.astro";
+import Icon from "../../components/Icon.astro";
+import LegalCard from "../../components/cards/LegalCard.astro";
+import MockupBar from "../../mockups/MockupBar.astro";
+import { href, kinds, projects, today, years } from "../../mockups/projects";
+
+// Months since the start of the chart, which runs from 2019 through 2027
+const firstYear = 2019;
+const lastYear = 2027;
+const span = (lastYear - firstYear + 1) * 12;
+const months = (date: string) => {
+    const [year, month] = date.split("-").map(Number);
+    return (year - firstYear) * 12 + month - 1;
+};
+const percent = (value: number) => `${((value / span) * 100).toFixed(2)}%`;
+
+const now = months(today);
+const rows = [...projects]
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .map((project) => {
+        const from = months(project.start);
+        // A bar covers its last month too. One still going stops at today.
+        const to = project.end ? months(project.end) + 1 : now + 1;
+        return { project, left: percent(from), width: percent(to - from) };
+    });
+
+const yearMarks = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => ({
+    year: firstYear + index,
+    left: percent(index * 12),
+}));
+
+const going = projects.filter((project) => !project.end).length;
+---
+
+<Layout title="Projects" description="Mockup: projects as a timeline.">
+    <div
+        class="max-w-6xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4"
+        id="cards"
+        data-animate-cards
+    >
+        <MockupBar path="index-timeline" />
+        <SiteHeader />
+
+        <BentoCard>
+            <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+                <div>
+                    <h1 class="heading text-4xl md:text-5xl">Projects</h1>
+                    <p class="text-lg">
+                        The side quests, in one place. {going} of them are running
+                        at&nbsp;once right&nbsp;now.
+                    </p>
+                </div>
+                <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                    {
+                        Object.entries(kinds).map(([kind, { label }]) => (
+                            <li class="flex items-center gap-2 mt-0!">
+                                <span class:list={["swatch", kind]} />
+                                {label}
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </BentoCard>
+
+        <BentoCard>
+            <div class="chart" style={`--now: ${percent(now + 0.5)}`}>
+                <div class="axis" aria-hidden="true">
+                    <div class="track">
+                        {
+                            yearMarks.map(({ year, left }) => (
+                                <span class="year font-mono text-xs text-muted" style={`left: ${left}`}>
+                                    {year}
+                                </span>
+                            ))
+                        }
+                    </div>
+                </div>
+                <ol>
+                    {
+                        rows.map(({ project, left, width }) => (
+                            <li>
+                                <a href={href(project)} class="row link-plain group">
+                                    <span class="label">
+                                        <span class="flex items-center gap-2 font-display font-bold text-lg leading-tight color-ink">
+                                            {project.name}
+                                            <Icon
+                                                name="arrow-right"
+                                                class="size-4 shrink-0 color-link opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
+                                            />
+                                        </span>
+                                        <span class="block text-sm text-muted">
+                                            {project.role} &middot; {years(project)}
+                                        </span>
+                                    </span>
+                                    <span class="track" aria-hidden="true">
+                                        <span
+                                            class:list={["bar", project.kind, !project.end && "going"]}
+                                            style={`left: ${left}; width: ${width}`}
+                                        />
+                                    </span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ol>
+                <div class="axis overlay" aria-hidden="true">
+                    <div class="track">
+                        {yearMarks.map(({ left }) => <span class="rule" style={`left: ${left}`} />)}
+                        <span class="now"><span class="font-mono text-xs">today</span></span>
+                    </div>
+                </div>
+            </div>
+        </BentoCard>
+
+        <LegalCard inline />
+    </div>
+</Layout>
+
+<style>
+    /* Each kind of project gets its own color. Blue and teal are the brand's
+       pair, ink stands in for a third, and ember is the page's one warm accent. */
+    .software {
+        --color: var(--link);
+    }
+
+    .rockets {
+        --color: var(--accent);
+    }
+
+    .leading {
+        --color: var(--ink);
+    }
+
+    .community {
+        --color: var(--brand-ember);
+    }
+
+    .swatch {
+        width: 0.9rem;
+        height: 0.9rem;
+        border-radius: 0.25rem;
+        background-color: var(--color);
+    }
+
+    .chart {
+        position: relative;
+        --label: 0px;
+    }
+
+    .chart li {
+        margin-top: 0;
+    }
+
+    /* Bars go over the year lines */
+    .chart ol {
+        position: relative;
+        z-index: 1;
+    }
+
+    .row {
+        display: grid;
+        grid-template-columns: var(--label) 1fr;
+        align-items: center;
+        padding: 0.5rem 0;
+    }
+
+    /* On a phone the name sits above its bar. With room it sits beside it. */
+    .label {
+        grid-column: 1 / -1;
+        padding-bottom: 0.35rem;
+    }
+
+    .track {
+        position: relative;
+        grid-column: 2;
+        height: 1.1rem;
+    }
+
+    .bar {
+        position: absolute;
+        inset-block: 0;
+        min-width: 0.6rem;
+        border-radius: 0.3rem;
+        background-color: var(--color);
+        transition: filter 0.2s;
+    }
+
+    /* A project that's still going has a soft end instead of a hard stop */
+    .bar.going {
+        border-radius: 0.3rem 0 0 0.3rem;
+        mask-image: linear-gradient(to right, #000 calc(100% - 1rem), transparent);
+    }
+
+    .row:hover .bar {
+        filter: brightness(1.15);
+    }
+
+    .axis {
+        display: grid;
+        grid-template-columns: var(--label) 1fr;
+        height: 1.75rem;
+    }
+
+    .axis .year {
+        position: absolute;
+        top: 0;
+        padding-left: 0.35rem;
+    }
+
+    /* The year lines and the "today" line are drawn once, over all the rows */
+    .overlay {
+        position: absolute;
+        inset: 0;
+        height: auto;
+        pointer-events: none;
+    }
+
+    .overlay .track {
+        height: auto;
+    }
+
+    .rule {
+        position: absolute;
+        inset-block: 0;
+        border-left: 1px solid var(--line);
+    }
+
+    .now {
+        position: absolute;
+        inset-block: 1.75rem 0;
+        left: var(--now);
+        border-left: 2px dashed var(--muted);
+    }
+
+    .now span {
+        position: absolute;
+        bottom: 100%;
+        right: 0.35rem;
+        color: var(--muted);
+        white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+        .chart {
+            --label: 17rem;
+        }
+
+        .label {
+            grid-column: 1;
+            padding: 0 1rem 0 0;
+        }
+
+        .row {
+            padding: 0.55rem 0;
+            border-radius: 0.5rem;
+        }
+
+        .track {
+            height: 1.5rem;
+        }
+
+        .axis .track,
+        .overlay .track {
+            height: auto;
+        }
+    }
+</style>

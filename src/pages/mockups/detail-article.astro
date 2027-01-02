@@ -1,0 +1,207 @@
+---
+// MOCKUP: a project page as a case study. It reads like one of my notes, with
+// the facts in a column beside it. Each one could be a Markdown file.
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import BentoCard from "../../components/BentoCard.astro";
+import Icon from "../../components/Icon.astro";
+import LegalCard from "../../components/cards/LegalCard.astro";
+import MockupBar from "../../mockups/MockupBar.astro";
+import Todo from "../../mockups/Todo.astro";
+import { bySlug, href } from "../../mockups/projects";
+
+const project = bySlug("wikipedia-bot");
+const next = bySlug("statistician");
+
+const flow = [
+    { icon: "stopwatch", label: "A daily schedule wakes it up" },
+    { icon: "book", label: "It finds the pages that need the fix" },
+    { icon: "robot", label: "It makes each edit" },
+    { icon: "check", label: "It logs what it did" },
+] as const;
+---
+
+<Layout title="Wikipedia bot" description={project.summary}>
+    <div class="max-w-5xl mx-auto p-3 md:p-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_18rem]">
+        <MockupBar path="detail-article" />
+        <SiteHeader />
+
+        <main>
+            <BentoCard classes="md:p-8!">
+                <article>
+                    <p class="text-sm text-muted">
+                        <a href="/mockups/index-ledger">Projects</a> / Software
+                    </p>
+                    <h1 class="heading text-4xl md:text-5xl mt-3">Wikipedia bot</h1>
+                    <p class="text-xl">
+                        Since 2022, a bot I wrote has made more than 20,000
+                        small fixes to English Wikipedia, so that human editors
+                        don't have&nbsp;to.
+                    </p>
+
+                    <div class="body">
+                        <h2>The problem</h2>
+                        <p>
+                            Wikipedia has a long list of fixes that are too
+                            small and too boring for a person to want to make,
+                            and too many to ever finish by&nbsp;hand. That's
+                            the kind of work a program is good&nbsp;at.
+                        </p>
+                        <Todo>
+                            Which fixes the bot makes, with one before-and-after
+                            example from a real article.
+                        </Todo>
+
+                        <h2>How it works</h2>
+                        <p>
+                            The bot is written in Python and runs on AWS. It's
+                            event-driven: it runs when there's work to do, and
+                            not in&nbsp;between.
+                        </p>
+                        <ol class="flow">
+                            {
+                                flow.map(({ icon, label }) => (
+                                    <li>
+                                        <span class="flex items-center justify-center size-10 rounded-full bg-card color-link">
+                                            <Icon name={icon} class="size-5" />
+                                        </span>
+                                        <span class="text-sm leading-snug">{label}</span>
+                                    </li>
+                                ))
+                            }
+                        </ol>
+                        <Todo>
+                            The real AWS services under each step, and how the
+                            bot decides that an edit is safe to make.
+                        </Todo>
+
+                        <h2>What I learned</h2>
+                        <p>
+                            For a bot that edits live articles, boring is the
+                            goal. After 20,000 edits its error rate is close
+                            to&nbsp;zero, and keeping it there has mattered
+                            more than making it do&nbsp;more.
+                        </p>
+                        <Todo>
+                            Getting the bot approved, and a mistake it made and
+                            how you caught it.
+                        </Todo>
+                    </div>
+                </article>
+            </BentoCard>
+        </main>
+
+        <aside class="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
+            <BentoCard tone="cool">
+                <p>
+                    <strong class="block font-display text-5xl leading-none">20,000+</strong>
+                    <span class="text-sm">edits to live articles</span>
+                </p>
+                <dl class="facts mt-5">
+                    <div><dt>Role</dt><dd>Creator and maintainer</dd></div>
+                    <div><dt>Since</dt><dd>March 2022</dd></div>
+                    <div>
+                        <dt>Status</dt>
+                        <dd class="flex items-center gap-2">
+                            <span class="size-2 rounded-full bg-primary"></span>Running daily
+                        </dd>
+                    </div>
+                    <div><dt>Built with</dt><dd>Python, AWS</dd></div>
+                </dl>
+            </BentoCard>
+            <BentoCard>
+                <h2 class="font-display font-bold text-xl">Links</h2>
+                <ul class="mt-2">
+                    <li><Todo inline>link to the source code</Todo></li>
+                    <li><Todo inline>link to the bot's Wikipedia page</Todo></li>
+                </ul>
+            </BentoCard>
+            <a
+                href={href(next)}
+                class="link-plain group bg-card rounded-lg p-6 flex items-center justify-between gap-3"
+            >
+                <span>
+                    <span class="block text-sm text-muted">Next project</span>
+                    <span class="block font-display font-bold text-xl color-ink">{next.name}</span>
+                </span>
+                <Icon
+                    name="arrow-right"
+                    class="size-5 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                />
+            </a>
+        </aside>
+
+        <footer class="lg:col-span-2">
+            <LegalCard inline />
+        </footer>
+    </div>
+</Layout>
+
+<style lang="scss">
+    .body {
+        margin-top: 1.5em;
+        line-height: 1.7;
+
+        h2 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.5rem;
+            line-height: 1.2;
+            margin: 1.6em 0 0.5em;
+        }
+
+        :global(.todo) {
+            margin-top: 1em;
+        }
+    }
+
+    // The steps sit in a row joined by a line, or in a column on a phone
+    .flow {
+        display: grid;
+        gap: 0.75rem;
+        margin: 1.25em 0;
+        padding: 1.25rem;
+        border-radius: 0.5rem;
+        background-color: var(--cool);
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0;
+        }
+
+        @media (min-width: 640px) {
+            grid-template-columns: repeat(4, 1fr);
+
+            li {
+                position: relative;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            li:not(:last-child)::after {
+                content: "";
+                position: absolute;
+                top: 1.25rem;
+                left: 3rem;
+                right: 0;
+                border-top: 2px dashed var(--link);
+            }
+        }
+    }
+
+    .facts {
+        display: grid;
+        gap: 0.75rem;
+
+        dt {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        dd {
+            font-weight: 500;
+        }
+    }
+</style>
